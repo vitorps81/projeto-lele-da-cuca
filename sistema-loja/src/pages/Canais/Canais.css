@@ -1,0 +1,700 @@
+/* 01. Estrutura principal */
+
+.canais-pagina {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    width: 100%;
+    color: var(--cor-texto);
+}
+
+.canais-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.canais-cabecalho h1 {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--cor-texto);
+}
+
+.canais-cabecalho p,
+.canais-secao-titulo p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--cor-texto-secundario);
+}
+
+.canais-cabecalho-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--card-fundo);
+    color: var(--verde);
+    font-size: 28px;
+}
+
+/* 02. Indicadores gerais */
+
+.canais-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.canais-indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--card-fundo);
+    box-shadow: var(--sombra-card);
+}
+
+.canais-indicador-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.canais-indicador-topo > span:first-child {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--cor-texto-secundario);
+}
+
+.canais-indicador-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--verde) 12%, transparent);
+    color: var(--verde);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.canais-indicador > strong {
+    color: var(--cor-texto);
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+/* 03. Seção dos canais */
+
+.canais-secao {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.canais-secao-titulo h2 {
+    margin: 0 0 5px;
+    font-size: 20px;
+    color: var(--cor-texto);
+}
+
+.canais-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* 04. Cards */
+
+.canais-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-lg);
+    background: var(--card-fundo);
+    box-shadow: var(--sombra-card);
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.canais-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--verde);
+}
+
+.canais-card-selecionado {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 1px var(--verde), var(--sombra-card);
+}
+
+.canais-card-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.canais-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    color: #fff;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.canais-logo-website {
+    background: #264D0B;
+}
+
+.canais-logo-loja {
+    background: #C95B2E;
+}
+
+.canais-logo-ifood {
+    background: #EA1D2C;
+    font-size: 17px;
+    font-style: italic;
+}
+
+.canais-logo-food99 {
+    background: #FFDC00;
+    color: #202020;
+    font-size: 29px;
+}
+
+/* 05. Situação dos canais */
+
+.canais-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.canais-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.canais-status-operacional {
+    color: var(--sucesso);
+    background: color-mix(in srgb, var(--sucesso) 12%, transparent);
+}
+
+.canais-status-pendente {
+    color: var(--aviso);
+    background: color-mix(in srgb, var(--aviso) 12%, transparent);
+}
+
+.canais-status-desconectado {
+    color: var(--cor-texto-secundario);
+    background: var(--linha-hover);
+}
+
+/* 06. Informações dos cards */
+
+.canais-card-info {
+    flex: 1;
+}
+
+.canais-card-info h3 {
+    margin: 0 0 4px;
+    color: var(--cor-texto);
+    font-size: 19px;
+}
+
+.canais-card-info > span {
+    color: var(--laranja);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.canais-card-info p {
+    margin: 10px 0 0;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.canais-card-dados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 16px 0;
+    border-top: 1px solid var(--borda);
+    border-bottom: 1px solid var(--borda);
+}
+
+.canais-card-dados > div,
+.canais-painel-dados > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.canais-card-dados span,
+.canais-painel-dados span {
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+}
+
+.canais-card-dados strong {
+    color: var(--verde);
+    font-size: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* 07. Botões */
+
+.canais-card-botao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--verde);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--verde);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.canais-card-botao:hover,
+.canais-card-botao[aria-pressed="true"] {
+    background: var(--verde);
+    color: #fff;
+}
+
+[data-theme="dark"] .canais-card-botao:hover,
+[data-theme="dark"] .canais-card-botao[aria-pressed="true"] {
+    color: #12150F;
+}
+
+.canais-card-botao:focus-visible {
+    outline: 2px solid var(--laranja);
+    outline-offset: 3px;
+}
+
+.canais-card-botao > span {
+    font-size: 18px;
+}
+
+/* 08. Painel do canal */
+
+.canais-painel {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 24px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-lg);
+    background: var(--card-fundo);
+    box-shadow: var(--sombra-card);
+}
+
+.canais-painel-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.canais-painel-cabecalho h2 {
+    margin: 0 0 5px;
+    color: var(--cor-texto);
+    font-size: 20px;
+}
+
+.canais-painel-cabecalho p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+}
+
+.canais-painel-dados {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.canais-painel-dados > div {
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--cor-superficie);
+}
+
+.canais-painel-dados strong {
+    color: var(--cor-texto);
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+/* 09. Avisos */
+
+.canais-painel-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--cor-superficie);
+}
+
+.canais-painel-aviso > span {
+    color: var(--verde);
+    font-size: 23px;
+}
+
+.canais-painel-aviso strong {
+    color: var(--cor-texto);
+    font-size: 13px;
+}
+
+.canais-painel-aviso p {
+    margin: 5px 0 0;
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.canais-observacao {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 10. Navegação entre canais */
+
+.canais-card-botao {
+    box-sizing: border-box;
+    text-decoration: none;
+}
+
+.canais-voltar {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 9px;
+    color: var(--verde);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.canais-voltar:hover {
+    color: var(--laranja);
+}
+
+.canais-voltar > span {
+    font-size: 22px;
+}
+
+/* 11. Cabeçalho individual */
+
+.canais-individual-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 26px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-lg);
+    background: var(--card-fundo);
+    box-shadow: var(--sombra-card);
+}
+
+.canais-individual-cabecalho .canais-logo {
+    width: 82px;
+    height: 82px;
+    border-radius: var(--radius-lg);
+    font-size: 36px;
+}
+
+.canais-individual-cabecalho .canais-logo-ifood {
+    font-size: 24px;
+}
+
+.canais-individual-titulo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.canais-individual-titulo h1 {
+    margin: 0;
+    color: var(--cor-texto);
+    font-size: 28px;
+}
+
+.canais-individual-titulo p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+}
+
+/* 12. Configurações */
+
+.canais-configuracao-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--cor-superficie);
+}
+
+.canais-configuracao-linha h3 {
+    margin: 0 0 6px;
+    color: var(--cor-texto);
+    font-size: 15px;
+}
+
+.canais-configuracao-linha p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+}
+
+.canais-configuracao-erro {
+    margin: 0;
+    color: var(--erro);
+    font-size: 13px;
+}
+
+/* 13. Controle de recebimento */
+
+.canais-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 48px;
+    height: 27px;
+    padding: 0;
+    border: none;
+    border-radius: 30px;
+    background: #929292;
+    cursor: pointer;
+    transition: background 0.25s;
+}
+
+.canais-switch > span {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s;
+}
+
+.canais-switch-ativo {
+    background: var(--verde);
+}
+
+.canais-switch-ativo > span {
+    transform: translateX(21px);
+}
+
+.canais-switch:focus-visible {
+    outline: 2px solid var(--laranja);
+    outline-offset: 4px;
+}
+
+.canais-conectar-botao {
+    width: 100%;
+    padding: 13px 20px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    background: var(--linha-hover);
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.canais-conectar-botao:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* 14. Tabela de pedidos */
+
+.canais-tabela-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.canais-link-pedidos {
+    color: var(--verde);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.canais-link-pedidos:hover {
+    color: var(--laranja);
+}
+
+.canais-tabela-container {
+    overflow-x: auto;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+}
+
+.canais-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.canais-tabela th {
+    padding: 15px;
+    background: var(--tabela-cabecalho);
+    color: var(--cor-texto);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.canais-tabela td {
+    padding: 16px 15px;
+    border-top: 1px solid var(--borda);
+    color: var(--cor-texto);
+    vertical-align: middle;
+}
+
+.canais-tabela tbody tr {
+    transition: background 0.2s;
+}
+
+.canais-tabela tbody tr:hover {
+    background: var(--linha-hover);
+}
+
+.canais-tabela .canais-pedido-numero {
+    color: var(--verde);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.canais-tabela .canais-tabela-vazia {
+    padding: 35px 20px;
+    color: var(--cor-texto-secundario);
+    text-align: center;
+}
+
+/* 15. Status dos pedidos */
+
+.canais-pedido-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: var(--linha-hover);
+    color: var(--cor-texto-secundario);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.canais-pedido-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.canais-pedido-pendente {
+    color: var(--aviso);
+    background: color-mix(in srgb, var(--aviso) 12%, transparent);
+}
+
+.canais-pedido-em-preparo {
+    color: var(--laranja);
+    background: color-mix(in srgb, var(--laranja) 12%, transparent);
+}
+
+.canais-pedido-pronto,
+.canais-pedido-em-entrega {
+    color: var(--informacao);
+    background: color-mix(in srgb, var(--informacao) 12%, transparent);
+}
+
+.canais-pedido-entregue,
+.canais-pedido-finalizado {
+    color: var(--sucesso);
+    background: color-mix(in srgb, var(--sucesso) 12%, transparent);
+}
+
+.canais-pedido-cancelado {
+    color: var(--erro);
+    background: color-mix(in srgb, var(--erro) 12%, transparent);
+}
+
+/* 16. Ações da tabela */
+
+.canais-visualizar-botao {
+    padding: 8px 13px;
+    border: 1px solid var(--verde);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.canais-visualizar-botao:hover {
+    background: var(--verde);
+    color: #fff;
+}
+
+[data-theme="dark"] .canais-visualizar-botao:hover {
+    color: #12150F;
+}
+
+.canais-visualizar-botao:focus-visible,
+.canais-voltar:focus-visible,
+.canais-link-pedidos:focus-visible {
+    outline: 2px solid var(--laranja);
+    outline-offset: 3px;
+}

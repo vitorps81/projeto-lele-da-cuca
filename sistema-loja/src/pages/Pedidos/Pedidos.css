@@ -1,0 +1,730 @@
+/* 01. Página e cabeçalho */
+
+.pedidos-page {
+  width: 100%;
+}
+
+.pedidos-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.pedidos-cabecalho-texto {
+  flex: 1;
+}
+
+.pedidos-cabecalho h1 {
+  margin-bottom: 10px;
+}
+
+.pedidos-cabecalho p {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
+.pedidos-novo-botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  background: var(--verde);
+  color: var(--cor-fundo);
+  border: 1px solid var(--verde);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+}
+
+.pedidos-novo-icone {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pedidos-novo-botao:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.pedidos-novo-botao:active {
+  transform: translateY(0);
+}
+
+.pedidos-novo-botao:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 4px;
+}
+
+/* 02. Abas dos canais de venda */
+
+.pedidos-abas {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.pedidos-aba {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.pedidos-aba:hover {
+  border-color: var(--verde);
+  transform: translateY(-2px);
+}
+
+.pedidos-aba.ativa {
+  background: var(--verde);
+  color: var(--cor-fundo);
+  border-color: var(--verde);
+}
+
+.pedidos-aba:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 3px;
+}
+
+.pedidos-aba-contador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* 03. Conteúdo principal */
+
+.pedidos-conteudo {
+  padding: 28px;
+  background: var(--cor-superficie);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  box-shadow: 0 5px 20px var(--sombra);
+}
+
+.pedidos-conteudo h2 {
+  margin: 0 0 14px;
+  color: var(--verde);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.pedidos-conteudo p {
+  margin-bottom: 10px;
+}
+
+.pedidos-tabela-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.pedidos-tabela-cabecalho h2 {
+  margin-bottom: 7px;
+}
+
+.pedidos-tabela-cabecalho p {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* 04. Pesquisa e filtros */
+
+.pedidos-filtros {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pedidos-pesquisa,
+.pedidos-filtro-status {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pedidos-pesquisa {
+  flex: 1;
+}
+
+.pedidos-pesquisa label,
+.pedidos-filtro-status label {
+  color: var(--cor-texto);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pedidos-pesquisa input,
+.pedidos-filtro-status select {
+  height: 44px;
+  padding: 0 14px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.pedidos-pesquisa input:focus,
+.pedidos-filtro-status select:focus {
+  border-color: var(--verde);
+}
+
+.pedidos-pesquisa input::placeholder {
+  color: var(--cor-texto-secundario);
+}
+
+.pedidos-limpar-filtros {
+  height: 44px;
+  padding: 0 18px;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pedidos-limpar-filtros:hover:not(:disabled) {
+  border-color: var(--verde);
+  color: var(--verde);
+}
+
+.pedidos-limpar-filtros:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 05. Tabela de pedidos */
+
+.pedidos-tabela-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pedidos-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.pedidos-tabela thead {
+  background: color-mix(
+    in srgb,
+    var(--verde) 9%,
+    var(--cor-superficie)
+  );
+}
+
+.pedidos-tabela th {
+  padding: 16px 14px;
+  color: var(--cor-texto);
+  border-bottom: 1px solid var(--borda);
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.pedidos-tabela td {
+  padding: 16px 14px;
+  color: var(--cor-texto);
+  border-bottom: 1px solid var(--borda);
+  font-size: 13px;
+}
+
+.pedidos-tabela tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+.pedidos-tabela tbody tr:hover {
+  background: color-mix(
+    in srgb,
+    var(--verde) 5%,
+    transparent
+  );
+}
+
+.pedido-numero {
+  color: var(--verde) !important;
+  font-weight: 800;
+}
+
+.pedidos-sem-resultados {
+  padding: 35px 20px !important;
+  color: var(--cor-texto-secundario) !important;
+  text-align: center;
+  font-size: 14px !important;
+}
+
+/* 06. Indicadores de status */
+
+.pedido-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.status-pendente {
+  background: color-mix(
+    in srgb,
+    #e0a12b 18%,
+    var(--cor-superficie)
+  );
+  color: #b77908;
+  border: 1px solid #d9a332;
+}
+
+.status-preparo {
+  background: color-mix(
+    in srgb,
+    var(--azul) 18%,
+    var(--cor-superficie)
+  );
+  color: var(--azul);
+  border: 1px solid var(--azul);
+}
+
+.status-pronto {
+  background: color-mix(
+    in srgb,
+    var(--verde) 16%,
+    var(--cor-superficie)
+  );
+  color: var(--verde);
+  border: 1px solid var(--verde);
+}
+
+/* 07. Seletor de status da tabela */
+
+.pedido-status-select {
+  min-width: 140px;
+  padding: 9px 12px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.3s ease;
+}
+
+.pedido-status-select:hover {
+  border-color: var(--verde);
+}
+
+.pedido-status-select:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 2px;
+}
+
+.pedido-status-select.status-pendente {
+  background: #fff3d6;
+  color: #875600;
+  border-color: #d9a332;
+}
+
+.pedido-status-select.status-em-preparo {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #60a5fa;
+}
+
+.pedido-status-select.status-pronto {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #4ade80;
+}
+
+.pedido-status-select.status-em-entrega {
+  background: #ede9fe;
+  color: #6d28d9;
+  border-color: #a78bfa;
+}
+
+.pedido-status-select.status-entregue {
+  background: #ccfbf1;
+  color: #115e59;
+  border-color: #2dd4bf;
+}
+
+.pedido-status-select.status-cancelado {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #f87171;
+}
+
+.pedido-status-select.status-finalizado {
+  background: #e0f2fe;
+  color: #075985;
+  border-color: #38bdf8;
+}
+
+/* 08. Ações e avisos */
+
+.pedido-acao {
+  padding: 8px 14px;
+  background: var(--cor-superficie);
+  color: var(--verde);
+  border: 1px solid var(--verde);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.pedido-acao:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pedidos-aviso-demo {
+  margin: 20px 0 0 !important;
+  color: var(--cor-texto-secundario);
+  font-size: 12px !important;
+  text-align: center;
+}
+
+/* 09. Paginação */
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.pagination-numeros {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pagination-botao,
+.pagination-numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 8px 14px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.pagination-botao:hover:not(:disabled),
+.pagination-numero:hover:not(.ativo) {
+  border-color: var(--verde);
+  color: var(--verde);
+}
+
+.pagination-numero.ativo {
+  background: var(--verde);
+  color: var(--cor-fundo);
+  border-color: var(--verde);
+}
+
+.pagination-botao:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination button:focus-visible {
+  outline: 2px solid var(--verde);
+  outline-offset: 3px;
+}
+
+/* 10. Status operacional — edição do pedido */
+
+.novo-pedido-status-opcoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.novo-pedido-status-opcao {
+  --cor-status: var(--verde);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 90px;
+  padding: 16px;
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.novo-pedido-status-opcao:hover {
+  border-color: var(--cor-status);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--sombra);
+}
+
+.novo-pedido-status-opcao:active {
+  transform: translateY(0);
+}
+
+.novo-pedido-status-opcao:focus-visible {
+  outline: 2px solid var(--cor-status);
+  outline-offset: 3px;
+}
+
+.novo-pedido-status-opcao.selecionado {
+  background: color-mix(
+    in srgb,
+    var(--cor-status) 9%,
+    var(--cor-superficie)
+  );
+  border-color: var(--cor-status);
+  box-shadow: inset 0 0 0 1px var(--cor-status);
+}
+
+/* 11. Cores das opções de status */
+
+.novo-pedido-status-opcao.pendente,
+.novo-pedido-status-opcao.status-pendente {
+  --cor-status: #d9a332;
+}
+
+.novo-pedido-status-opcao.em-preparo,
+.novo-pedido-status-opcao.status-em-preparo {
+  --cor-status: #60a5fa;
+}
+
+.novo-pedido-status-opcao.pronto,
+.novo-pedido-status-opcao.status-pronto {
+  --cor-status: #22c55e;
+}
+
+.novo-pedido-status-opcao.em-entrega,
+.novo-pedido-status-opcao.status-em-entrega {
+  --cor-status: #a78bfa;
+}
+
+.novo-pedido-status-opcao.entregue,
+.novo-pedido-status-opcao.status-entregue {
+  --cor-status: #14b8a6;
+}
+
+.novo-pedido-status-opcao.cancelado,
+.novo-pedido-status-opcao.status-cancelado {
+  --cor-status: #ef4444;
+}
+
+.novo-pedido-status-opcao.finalizado,
+.novo-pedido-status-opcao.status-finalizado {
+  --cor-status: #38bdf8;
+}
+
+/* 12. Ícones, informações e seleção */
+
+.novo-pedido-status-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  background: color-mix(
+    in srgb,
+    var(--cor-status) 16%,
+    var(--cor-superficie)
+  );
+  color: var(--cor-texto);
+  border-radius: 10px;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.novo-pedido-status-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.novo-pedido-status-info strong {
+  color: var(--cor-texto);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.novo-pedido-status-info span {
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.novo-pedido-status-indicador {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 23px;
+  height: 23px;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 800;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.novo-pedido-status-opcao.selecionado
+.novo-pedido-status-indicador {
+  background: var(--cor-status);
+  color: #172019;
+  border-color: var(--cor-status);
+}
+
+/* 13. Resumo e avisos do status */
+
+.novo-pedido-status-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 18px;
+  background: var(--cor-fundo);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+}
+
+.novo-pedido-status-resumo-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.novo-pedido-status-resumo-linha span {
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.novo-pedido-status-resumo-linha strong {
+  color: var(--cor-texto);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.novo-pedido-status-resumo-linha
++ .novo-pedido-status-resumo-linha {
+  padding-top: 12px;
+  border-top: 1px solid var(--borda);
+}
+
+.novo-pedido-status-resumo .novo-pedido-status-aviso {
+  margin: 0;
+  padding: 12px 14px;
+  background: color-mix(
+    in srgb,
+    var(--verde) 9%,
+    var(--cor-superficie)
+  );
+  color: var(--cor-texto);
+  border-left: 3px solid var(--verde);
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.novo-pedido-status-resumo
+.novo-pedido-status-sem-alteracao {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* Integração com a API */
+.pedidos-alerta-erro,
+.horarios-alerta-erro,
+.clientes-alerta-erro {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #fdecec;
+  color: #9b1c1c;
+  border: 1px solid #f5c2c2;
+  font-size: 0.9rem;
+}
+
+.pedido-status-select.status-nao-entregue {
+  background: #fff4e5;
+  color: #9a4b00;
+}

@@ -1,0 +1,665 @@
+/* 01. Estrutura geral */
+
+.historico-pagina {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+    color: var(--cor-texto);
+}
+
+/* 02. Cabeçalho */
+
+.historico-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.historico-cabecalho h1 {
+    margin: 0 0 8px;
+    color: var(--verde);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.historico-cabecalho p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.historico-consulta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    background: var(--card-fundo);
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.historico-consulta > span {
+    font-size: 18px;
+}
+
+/* 03. Indicadores */
+
+.historico-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.historico-indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--card-fundo);
+    box-shadow: var(--sombra-card);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.historico-indicador:hover {
+    transform: translateY(-3px);
+    border-color: var(--verde);
+}
+
+.historico-indicador-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.historico-indicador-titulo {
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.historico-indicador-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: color-mix(
+        in srgb, var(--verde) 12%, transparent
+    );
+    color: var(--verde);
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.historico-indicador-valor {
+    color: var(--verde);
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.historico-indicador-descricao {
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+}
+
+.historico-indicador.concluidos .historico-indicador-icone {
+    background: color-mix(
+        in srgb, var(--sucesso) 12%, transparent
+    );
+    color: var(--sucesso);
+}
+
+.historico-indicador.concluidos .historico-indicador-valor {
+    color: var(--sucesso);
+}
+
+.historico-indicador.cancelados .historico-indicador-icone {
+    background: color-mix(
+        in srgb, var(--erro) 12%, transparent
+    );
+    color: var(--erro);
+}
+
+.historico-indicador.cancelados .historico-indicador-valor {
+    color: var(--erro);
+}
+
+/* 04. Painel de registros */
+
+.historico-painel {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--card-fundo);
+    box-shadow: var(--sombra-card);
+}
+
+.historico-painel-cabecalho {
+    margin-bottom: 24px;
+}
+
+.historico-painel-cabecalho h2 {
+    margin: 0 0 6px;
+    color: var(--verde);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.historico-painel-cabecalho p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* 05. Pesquisa e filtros */
+
+.historico-filtros {
+    display: grid;
+    grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.historico-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.historico-campo label {
+    color: var(--cor-texto);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.historico-campo input,
+.historico-campo select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    outline: none;
+    background: var(--input-fundo);
+    color: var(--cor-texto);
+    font: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.historico-campo select {
+    cursor: pointer;
+}
+
+.historico-campo input::placeholder {
+    color: var(--cor-texto-secundario);
+    opacity: 0.8;
+}
+
+.historico-campo input:focus,
+.historico-campo select:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px color-mix(
+        in srgb, var(--verde) 12%, transparent
+    );
+}
+
+.historico-pesquisa-container {
+    position: relative;
+}
+
+.historico-pesquisa-container > span {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    color: var(--cor-texto-secundario);
+    font-size: 23px;
+    pointer-events: none;
+}
+
+.historico-pesquisa-container input {
+    padding-left: 38px;
+}
+
+/* 06. Período personalizado */
+
+.historico-periodo-personalizado {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    background: var(--cor-fundo);
+    animation: historico-entrada 0.2s ease;
+}
+
+.historico-erro {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--erro);
+    font-size: 12px;
+}
+
+/* 07. Resultado e limpeza dos filtros */
+
+.historico-resultado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 22px 0 14px;
+}
+
+.historico-resultado > span {
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+}
+
+.historico-resultado strong {
+    color: var(--verde);
+}
+
+.historico-limpar-filtros {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--verde);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.historico-limpar-filtros > span {
+    font-size: 17px;
+}
+
+.historico-limpar-filtros:hover:not(:disabled) {
+    border-color: var(--verde);
+    background: color-mix(
+        in srgb, var(--verde) 8%, transparent
+    );
+}
+
+.historico-limpar-filtros:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* 08. Tabela */
+
+.historico-tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+}
+
+.historico-tabela {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.historico-tabela thead {
+    background: var(--tabela-cabecalho);
+}
+
+.historico-tabela th {
+    padding: 15px 14px;
+    color: var(--cor-texto);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.historico-tabela td {
+    padding: 16px 14px;
+    border-top: 1px solid var(--borda);
+    color: var(--cor-texto);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.historico-tabela tbody tr {
+    transition: background 0.2s;
+}
+
+.historico-tabela tbody tr:hover {
+    background: var(--linha-hover);
+}
+
+.historico-tabela th:last-child,
+.historico-tabela td:last-child {
+    text-align: center;
+}
+
+.historico-codigo {
+    color: var(--verde);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.historico-cliente {
+    display: block;
+    min-width: 110px;
+    overflow-wrap: anywhere;
+}
+
+.historico-data {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    white-space: nowrap;
+}
+
+.historico-data strong {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.historico-data > span {
+    color: var(--cor-texto-secundario);
+    font-size: 11px;
+}
+
+.historico-valor {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 09. Canais de venda */
+
+.historico-canal {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.historico-canal-icone {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.historico-canal-icone.canal-loja {
+    background: color-mix(
+        in srgb, var(--verde) 13%, transparent
+    );
+    color: var(--verde);
+}
+
+.historico-canal-icone.canal-website {
+    background: color-mix(
+        in srgb, var(--laranja) 13%, transparent
+    );
+    color: var(--laranja);
+}
+
+.historico-canal-icone.canal-ifood {
+    background: color-mix(
+        in srgb, var(--erro) 13%, transparent
+    );
+    color: var(--erro);
+}
+
+.historico-canal-icone.canal-99food {
+    background: color-mix(
+        in srgb, var(--aviso) 18%, transparent
+    );
+    color: var(--cor-texto);
+}
+
+/* 10. Status dos pedidos */
+
+.historico-status {
+    --status-cor: var(--cor-texto-secundario);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: color-mix(
+        in srgb, var(--status-cor) 12%, transparent
+    );
+    color: var(--status-cor);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.historico-status > span {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.historico-status.status-pendente {
+    --status-cor: #996400;
+}
+
+.historico-status.status-preparo {
+    --status-cor: var(--laranja);
+}
+
+.historico-status.status-pronto {
+    --status-cor: var(--verde);
+}
+
+.historico-status.status-entrega {
+    --status-cor: #42679E;
+}
+
+.historico-status.status-entregue,
+.historico-status.status-finalizado {
+    --status-cor: var(--sucesso);
+}
+
+.historico-status.status-cancelado {
+    --status-cor: var(--erro);
+}
+
+[data-theme="dark"] .historico-status.status-pendente {
+    --status-cor: var(--aviso);
+}
+
+[data-theme="dark"] .historico-status.status-entrega {
+    --status-cor: var(--azul);
+}
+
+/* 11. Botão de visualização */
+
+.historico-visualizar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    background: var(--card-fundo);
+    color: var(--verde);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s,
+        border-color 0.2s;
+}
+
+.historico-visualizar svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.historico-visualizar:hover {
+    border-color: var(--verde);
+    background: var(--verde);
+    color: #FFF8E7;
+}
+
+[data-theme="dark"] .historico-visualizar:hover {
+    color: #12150F;
+}
+
+/* 12. Estado vazio */
+
+.historico-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 42px 20px;
+    text-align: center;
+}
+
+.historico-vazio-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: color-mix(
+        in srgb, var(--verde) 10%, transparent
+    );
+    color: var(--verde);
+    font-size: 36px;
+}
+
+.historico-vazio h3 {
+    margin: 0;
+    color: var(--cor-texto);
+    font-size: 16px;
+}
+
+.historico-vazio p {
+    max-width: 340px;
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.historico-vazio button {
+    margin-top: 4px;
+    padding: 9px 16px;
+    border: 1px solid var(--verde);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--verde);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.historico-vazio button:hover {
+    background: color-mix(
+        in srgb, var(--verde) 10%, transparent
+    );
+}
+
+/* 13. Paginação */
+
+.historico-paginacao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 20px;
+}
+
+.historico-paginacao > span {
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+}
+
+/* 14. Observação */
+
+.historico-observacao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--verde);
+    border-radius: var(--radius-sm);
+    background: var(--cor-superficie);
+}
+
+.historico-observacao > span {
+    color: var(--verde);
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.historico-observacao p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 15. Acessibilidade e animações */
+
+.historico-pagina button:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 3px;
+}
+
+@keyframes historico-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

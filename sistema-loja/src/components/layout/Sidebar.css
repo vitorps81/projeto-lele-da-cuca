@@ -1,0 +1,124 @@
+/* 01. Estrutura */
+
+.main-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 250px;
+  box-sizing: border-box;
+  width: 250px;
+  min-height: 0;
+  padding: 30px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--cor-superficie);
+  border-right: 1px solid var(--borda);
+}
+
+/* 02. Título */
+
+.sidebar-titulo h3 {
+  margin: 0 0 25px;
+  padding: 0 12px;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+/* 03. Navegação */
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border-radius: 10px;
+  color: var(--cor-texto);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* 04. Estados dos itens */
+
+a.sidebar-item:hover:not(.ativo) {
+  background: color-mix(
+    in srgb,
+    var(--verde) 12%,
+    transparent
+  );
+  color: var(--verde);
+  transform: translateX(3px);
+}
+
+.sidebar-item.ativo {
+  background: var(--verde);
+  color: var(--cor-fundo);
+  box-shadow: 0 4px 15px var(--sombra);
+}
+
+.sidebar-item-indisponivel {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 05. Ícones */
+
+.sidebar-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  flex-shrink: 0;
+  font-size: 20px;
+}
+
+/* 06. Rodapé */
+
+.sidebar-rodape {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: auto;
+  padding: 25px 12px 0;
+  border-top: 1px solid var(--borda);
+}
+
+.sidebar-rodape span {
+  color: var(--verde);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sidebar-rodape small {
+  color: var(--cor-texto-secundario);
+  font-size: 11px;
+}
+
+/* 07. Acessibilidade */
+
+a.sidebar-item:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-item {
+    transition: none;
+  }
+
+  a.sidebar-item:hover:not(.ativo) {
+    transform: none;
+  }
+}

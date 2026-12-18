@@ -1,0 +1,1811 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cardápio | Lelé da Cuca</title>
+    <!-- 01. ESTILOS GERAIS E DEPENDÊNCIAS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../CSS/style.css" />
+    <link rel="stylesheet" href="../CSS/cardapio.css" />
+  </head>
+  <body>
+    <!-- ==================================================
+       01. CABEÇALHO COMPARTILHADO COM A HOME
+     ================================================== -->
+    <header class="cabecalho">
+      <a href="../index.html" class="logo">
+        <img src="../IMG/Logo_Lele.png" alt="Logo Lelé da Cuca" />
+      </a>
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="../index.html" data-i18n="inicio"> Início </a>
+        <a
+          href="./cardapio.html"
+          class="ativo"
+          aria-current="page"
+          data-i18n="cardapio"
+        >
+          Cardápio
+        </a>
+        <a href="./pedido.html" data-i18n="pedidos"> Pedidos </a>
+        <a href="./sobre.html" data-i18n="sobre"> Sobre </a>
+        <a href="./contato.html" data-i18n="contato"> Contato </a>
+      </nav>
+      <!--* Ações *-->
+      <div class="acoes-header">
+        <!--* Idiomas *-->
+        <div class="dropdown">
+          <button
+            class="btn-idioma dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            aria-label="Selecionar idioma"
+            data-i18n-aria-label="selecionarIdioma"
+          >
+            <i class="bi bi-globe2"></i>
+            <span id="idiomaAtual"> Português </span>
+          </button>
+          <ul class="dropdown-menu">
+            <li>
+              <button
+                class="dropdown-item idioma"
+                data-idioma="pt"
+                type="button"
+              >
+                🇧🇷 Português
+              </button>
+            </li>
+            <li>
+              <button
+                class="dropdown-item idioma"
+                data-idioma="en"
+                type="button"
+              >
+                🇺🇸 English
+              </button>
+            </li>
+            <li>
+              <button
+                class="dropdown-item idioma"
+                data-idioma="es"
+                type="button"
+              >
+                🇪🇸 Español
+              </button>
+            </li>
+          </ul>
+        </div>
+        <!--* Modo Escuro e Claro *-->
+        <button
+          id="botaoTema"
+          class="botao-tema"
+          type="button"
+          aria-label="Alterar tema"
+          data-i18n-aria-label="alterarTema"
+        >
+          <span class="icone-sol">
+            <i class="bi bi-sun-fill"></i>
+          </span>
+          <span class="circulo-tema"></span>
+          <span class="icone-lua">
+            <i class="bi bi-moon-fill"></i>
+          </span>
+        </button>
+        <!--* Login *-->
+        <a href="./login.html" class="perfil" aria-label="Entrar na conta">
+          <i class="bi bi-person-circle"></i>
+        </a>
+      </div>
+    </header>
+    <!-- ==================================================
+       02. CONTEÚDO PRINCIPAL DO CARDÁPIO
+      ================================================== -->
+    <main class="pagina-cardapio" id="conteudoPrincipal">
+      <section class="cardapio-apresentacao" aria-labelledby="tituloCardapio">
+        <span class="cardapio-subtitulo" data-i18n="cardapioSubtitulo">
+          Escolha seus favoritos
+        </span>
+
+        <h1 id="tituloCardapio" data-i18n="cardapioPaginaTitulo">
+          Nosso Cardápio
+        </h1>
+
+        <p data-i18n="cardapioIntroducao">
+          Confira as opções de almoço, marmitas e hambúrgueres da Lelé da Cuca.
+        </p>
+        <nav class="cardapio-categorias" aria-label="Categorias do cardápio">
+          <a href="#marmitas" data-i18n="categoriaMarmitas">Marmitas do Dia</a>
+          <a href="#almoco" data-i18n="categoriaAlmoco">Pratos do Almoço</a>
+          <a href="#hamburgueres" data-i18n="categoriaHamburgueres">Hambúrgueres da Noite</a>
+          <a
+            href="#porcoes-extras"
+            class="categoria-link"
+            data-i18n="categoriaPorcoes"
+            >Porções e Extras</a
+          >
+          <a href="#bebidas" class="categoria-link" data-i18n="categoriaBebidas"
+            >Bebidas</a
+          >
+          <a
+            href="#outras-delicias"
+            class="categoria-link"
+            data-i18n="categoriaOutrasDelicias"
+            >Outras Delícias</a
+          >
+        </nav>
+      </section>
+
+      <!-- ==================================================
+         03. COLUNAS: PRODUTOS E CARRINHO LATERAL
+    ================================================== -->
+      <div class="cardapio-layout">
+        <div class="cardapio-conteudo">
+          <!-- 03.1. TABELA DE MARMITAS -->
+          <section
+            class="cardapio-secao cardapio-marmitas"
+            id="marmitas"
+            aria-labelledby="tituloMarmitas"
+          >
+              <div class="cardapio-secao-cabecalho">
+                <span class="cardapio-etiqueta" data-i18n="cardapioHorarioMarmitas">
+                  Almoço • 11h30 às 14h
+                </span>
+
+                <h2 id="tituloMarmitas" data-i18n="cardapioTituloMarmitas">
+                  Marmitas do Dia
+                </h2>
+
+                <p data-i18n="cardapioDescricaoMarmitas">
+                  Veja a composição e os avisos do cardápio de hoje.
+                </p>
+              </div>
+
+            <div class="cardapio-aviso" role="note">
+              <i class="bi bi-info-circle" aria-hidden="true"></i>
+              <span data-i18n="cardapioAvisoMarmitas">
+                Composição do dia definida pelo restaurante.
+              </span>
+            </div>
+            <div class="cardapio-tabela-container">
+              <table class="cardapio-tabela">
+                <caption data-i18n="cardapioTabelaLegenda">
+                  Composição de exemplo da marmita do dia
+                </caption>
+
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="cardapioTabelaItem">Item</th>
+                    <th scope="col" data-i18n="cardapioTabelaAcompanhamento">
+                      Acompanhamento
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>01</td>
+                    <td data-i18n="marmitaItem1">Arroz</td>
+                  </tr>
+                  <tr>
+                    <td>02</td>
+                    <td data-i18n="marmitaItem2">Feijão</td>
+                  </tr>
+                  <tr>
+                    <td>03</td>
+                    <td data-i18n="marmitaItem3">Carne</td>
+                  </tr>
+                  <tr>
+                    <td>04</td>
+                    <td data-i18n="marmitaItem4">Batata</td>
+                  </tr>
+                  <tr>
+                    <td>05</td>
+                    <td data-i18n="marmitaItem5">Salada</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="cardapio-marmita-rodape">
+              <span>
+                <span data-i18n="cardapioPrecoMarmita">Preço da marmita:</span>
+                <strong>A confirmar</strong>
+              </span>
+              <button
+                type="button"
+                class="cardapio-adicionar"
+                disabled
+                title="Aguardando cadastro do preço"
+              >
+                <span data-i18n="cardapioAdicionarMarmita">Adicionar marmita</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 03.2. PRATOS DO ALMOÇO -->
+          <section
+            class="cardapio-secao"
+            id="almoco"
+            aria-labelledby="tituloAlmoco"
+          >
+            <div class="cardapio-secao-cabecalho">
+              <span class="cardapio-etiqueta" data-i18n="cardapioHorarioAlmoco">
+                Das 11h30 às 14h
+              </span>
+
+              <h2 id="tituloAlmoco" data-i18n="almocoTitulo">
+                Sabores do Almoço
+              </h2>
+
+              <p data-i18n="cardapioDescricaoAlmoco">
+                Pratos preparados com aquele sabor caseiro especial.
+              </p>
+            </div>
+            <div class="cardapio-produtos-lista">
+              <article
+                class="cardapio-produto"
+                data-produto-id="almoco-01"
+                data-categoria="almoco"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Alaminuta_Carne.png"
+                    alt="À la minuta de carne"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="pratoCarne">À la minuta de carne</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="almoco-01"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="almoco-02"
+                data-categoria="almoco"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Alaminuta_Carne_Acebolado.png"
+                    alt="À la minuta de carne acebolada"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="pratoCarneAcebolada">
+                    À la minuta de carne acebolada
+                  </h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="almoco-02"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="almoco-03"
+                data-categoria="almoco"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Alaminuta_Frango.png"
+                    alt="À la minuta de frango"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="pratoFrango">À la minuta de frango</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="almoco-03"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="almoco-04"
+                data-categoria="almoco"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Alaminuta_Frango_Acebolado.png"
+                    alt="À la minuta de frango acebolada"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="pratoFrangoAcebolado">
+                    À la minuta de frango acebolada
+                  </h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="almoco-04"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="almoco-05"
+                data-categoria="almoco"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Alaminuta_Vegetariano.png"
+                    alt="À la minuta vegetariana"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="pratoVegetariano">À la minuta vegetariana</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="almoco-05"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="almoco-06"
+                data-categoria="almoco"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Alaminuta_Vegetariano_Acebolado.png"
+                    alt="À la minuta vegetariana acebolada"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="pratoVegetarianoAcebolado">
+                    À la minuta vegetariana acebolada
+                  </h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="almoco-06"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="almoco-07"
+                data-categoria="almoco"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Parmegiana_Carne.png"
+                    alt="Parmegiana de carne"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="pratoParmegianaCarne">Parmegiana de carne</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="almoco-07"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="almoco-08"
+                data-categoria="almoco"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Parmegiana_Frango.png"
+                    alt="Parmegiana de frango"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="pratoParmegianaFrango">
+                    Parmegiana de frango
+                  </h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="almoco-08"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 03.3. HAMBÚRGUERES DA NOITE -->
+          <section
+            class="cardapio-secao"
+            id="hamburgueres"
+            aria-labelledby="tituloHamburgueres"
+          >
+            <div class="cardapio-secao-cabecalho">
+              <span class="cardapio-etiqueta" data-i18n="cardapioHorarioNoite">
+                Das 19h às 22h
+              </span>
+
+              <h2 id="tituloHamburgueres" data-i18n="noiteTitulo">
+                Sabores da Noite
+              </h2>
+
+              <p data-i18n="cardapioDescricaoNoite">
+                Hambúrgueres para deixar sua noite ainda mais saborosa.
+              </p>
+            </div>
+            <div class="cardapio-produtos-lista">
+              <article
+                class="cardapio-produto"
+                data-produto-id="noite-01"
+                data-categoria="noite"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Hamburguer_Classico.jpeg"
+                    alt="Hambúrguer Clássico"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="burgerClassico">Hambúrguer Clássico</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="noite-01"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="noite-02"
+                data-categoria="noite"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Hamburguer_Tradicional.png"
+                    alt="Hambúrguer Tradicional"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="burgerTradicional">Hambúrguer Tradicional</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="noite-02"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="noite-03"
+                data-categoria="noite"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Hamburguer_Tradicional_Pasta_Alho.png"
+                    alt="Tradicional + Pasta de Alho"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="burgerTradicionalAlho">
+                    Tradicional + Pasta de Alho
+                  </h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="noite-03"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="noite-04"
+                data-categoria="noite"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Hamburguer_Costela.png"
+                    alt="Hambúrguer Costela"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="burgerCostela">Hambúrguer Costela</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="noite-04"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="noite-05"
+                data-categoria="noite"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Hamburguer_Especial.png"
+                    alt="Hambúrguer Especial"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="burgerEspecial">Hambúrguer Especial</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="noite-05"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="noite-06"
+                data-categoria="noite"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Hamburguer_Croc_Croc.png"
+                    alt="Hambúrguer Croc Croc"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="burgerCrocCroc">Hambúrguer Croc Croc</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="noite-06"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="noite-07"
+                data-categoria="noite"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Hamburguer_Brisket_Classico.jpeg"
+                    alt="Brisket Clássico"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="burgerBrisketClassico">Brisket Clássico</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="noite-07"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="noite-08"
+                data-categoria="noite"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Hamburguer_Brisket_Provolone.jpeg"
+                    alt="Brisket Provolone"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="burgerBrisketProvolone">Brisket Provolone</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="noite-08"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="noite-09"
+                data-categoria="noite"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Hamburguer_Brisket_BBQ.jpeg"
+                    alt="Brisket BBQ"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="burgerBrisketBBQ">Brisket BBQ</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="noite-09"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="noite-10"
+                data-categoria="noite"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Hamburguer_Brisket_Picante.jpeg"
+                    alt="Brisket Picante"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="burgerBrisketPicante">Brisket Picante</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="noite-10"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="noite-11"
+                data-categoria="noite"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Hamburguer_Pulled_Pork_BBQ.jpeg"
+                    alt="Pulled Pork BBQ"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="burgerPulledPorkBBQ">Pulled Pork BBQ</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="noite-11"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+              <article
+                class="cardapio-produto"
+                data-produto-id="noite-12"
+                data-categoria="noite"
+              >
+                <div class="cardapio-produto-imagem">
+                  <img
+                    src="../IMG/Hamburguer_Pulled_Pork.jpeg"
+                    alt="Pulled Pork"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="burgerPulledPork">Pulled Pork</h3>
+                  <p
+                    class="cardapio-produto-descricao"
+                    data-i18n="cardapioDescricaoPendente"
+                  >
+                    Descrição e ingredientes disponíveis em breve.
+                  </p>
+                  <div class="cardapio-produto-rodape">
+                    <span
+                      class="cardapio-produto-preco"
+                      data-preco-pendente="true"
+                      >Preço a confirmar</span
+                    >
+                    <button
+                      class="cardapio-adicionar"
+                      type="button"
+                      data-adicionar="noite-12"
+                      disabled
+                      title="Aguardando cadastro do preço"
+                    >
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span> <i class="bi bi-plus-lg" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <!-- ==================================================
+            SEÇÃO 04 - PORÇÕES E EXTRAS
+        ================================================== -->
+
+          <section class="cardapio-secao secao-extras" id="porcoes-extras">
+            <!-- CABEÇALHO DA SEÇÃO -->
+            <div class="cardapio-secao-cabecalho">
+              <span class="cardapio-subtitulo" data-i18n="extrasSubtitulo">
+                Complete sua refeição
+              </span>
+
+              <h2 data-i18n="extrasTitulo">Porções e Extras</h2>
+
+              <p data-i18n="extrasDescricao">
+                Adicione acompanhamentos e ingredientes extras ao seu pedido.
+              </p>
+            </div>
+
+            <!-- LISTA DE PRODUTOS -->
+            <div class="cardapio-produtos-grid">
+              <!-- PORÇÃO DE ARROZ -->
+              <article class="cardapio-produto" data-produto-id="extra-arroz">
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-basket2-fill"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="extraArroz">Porção de Arroz</h3>
+
+                  <p data-i18n="extraArrozDescricao">
+                    Porção adicional de arroz.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="extra-arroz"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PORÇÃO DE FEIJÃO -->
+              <article class="cardapio-produto" data-produto-id="extra-feijao">
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-basket2-fill"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="extraFeijao">Porção de Feijão</h3>
+
+                  <p data-i18n="extraFeijaoDescricao">
+                    Porção adicional de feijão.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="extra-feijao"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PORÇÃO DE SALADA -->
+              <article class="cardapio-produto" data-produto-id="extra-salada">
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-basket2-fill"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="extraSalada">Porção de Salada</h3>
+
+                  <p data-i18n="extraSaladaDescricao">
+                    Porção adicional de salada.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="extra-salada"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PORÇÃO DE BATATA FRITA -->
+              <article class="cardapio-produto" data-produto-id="extra-batata">
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-basket2-fill"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="extraBatata">Porção de Batata Frita</h3>
+
+                  <p data-i18n="extraBatataDescricao">
+                    Porção adicional de batata frita.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="extra-batata"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- BIFE EXTRA DE CARNE -->
+              <article class="cardapio-produto" data-produto-id="extra-carne">
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-basket2-fill"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="extraCarne">Bife Extra de Carne</h3>
+
+                  <p data-i18n="extraCarneDescricao">
+                    Bife adicional de carne bovina.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="extra-carne"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- BIFE EXTRA DE CARNE ACEBOLADA -->
+              <article
+                class="cardapio-produto"
+                data-produto-id="extra-carne-acebolada"
+              >
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-basket2-fill"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="extraCarneAcebolada">
+                    Bife Extra de Carne Acebolada
+                  </h3>
+
+                  <p data-i18n="extraCarneAceboladaDescricao">
+                    Bife adicional de carne bovina com cebola.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="extra-carne-acebolada"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- BIFE EXTRA DE FRANGO -->
+              <article class="cardapio-produto" data-produto-id="extra-frango">
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-basket2-fill"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="extraFrango">Bife Extra de Frango</h3>
+
+                  <p data-i18n="extraFrangoDescricao">
+                    Bife adicional de frango.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="extra-frango"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- BIFE EXTRA DE FRANGO ACEBOLADO -->
+              <article
+                class="cardapio-produto"
+                data-produto-id="extra-frango-acebolado"
+              >
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-basket2-fill"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="extraFrangoAcebolado">
+                    Bife Extra de Frango Acebolado
+                  </h3>
+
+                  <p data-i18n="extraFrangoAceboladoDescricao">
+                    Bife adicional de frango com cebola.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="extra-frango-acebolado"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- OVOS EXTRAS -->
+              <article class="cardapio-produto" data-produto-id="extra-ovos">
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-egg-fried"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="extraOvos">Ovos Extras</h3>
+
+                  <p data-i18n="extraOvosDescricao">
+                    Ovos adicionais para acompanhar sua refeição.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="extra-ovos"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ==================================================
+            SEÇÃO 05 - BEBIDAS
+        ================================================== -->
+
+          <section class="cardapio-secao secao-bebidas" id="bebidas">
+            <!-- CABEÇALHO DA SEÇÃO -->
+            <div class="cardapio-secao-cabecalho">
+              <span class="cardapio-subtitulo" data-i18n="bebidasSubtitulo">
+                Para acompanhar
+              </span>
+
+              <h2 data-i18n="bebidasTitulo">Bebidas</h2>
+
+              <p data-i18n="bebidasDescricao">
+                Escolha sua bebida favorita para acompanhar a refeição.
+              </p>
+            </div>
+
+            <!-- LISTA DE BEBIDAS -->
+            <div class="cardapio-produtos-grid">
+              <!-- REFRIGERANTE LATA -->
+              <article
+                class="cardapio-produto"
+                data-produto-id="bebida-refrigerante-lata"
+              >
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-cup-straw"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="bebidaRefrigeranteLata">Refrigerante Lata</h3>
+
+                  <p data-i18n="bebidaRefrigeranteLataDescricao">
+                    Consulte os sabores disponíveis.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="bebida-refrigerante-lata"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- REFRIGERANTE GARRAFA -->
+              <article
+                class="cardapio-produto"
+                data-produto-id="bebida-refrigerante-garrafa"
+              >
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-cup-straw"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="bebidaRefrigeranteGarrafa">
+                    Refrigerante Garrafa
+                  </h3>
+
+                  <p data-i18n="bebidaRefrigeranteGarrafaDescricao">
+                    Consulte os tamanhos e sabores disponíveis.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="bebida-refrigerante-garrafa"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- SUCO -->
+              <article class="cardapio-produto" data-produto-id="bebida-suco">
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-cup-straw"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="bebidaSuco">Suco</h3>
+
+                  <p data-i18n="bebidaSucoDescricao">
+                    Consulte os sabores e tamanhos disponíveis.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="bebida-suco"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ÁGUA MINERAL -->
+              <article class="cardapio-produto" data-produto-id="bebida-agua">
+                <div class="cardapio-produto-imagem">
+                  <i class="bi bi-droplet-fill"></i>
+                </div>
+
+                <div class="cardapio-produto-info">
+                  <h3 data-i18n="bebidaAgua">Água Mineral</h3>
+
+                  <p data-i18n="bebidaAguaDescricao">
+                    Consulte as opções com ou sem gás.
+                  </p>
+
+                  <div class="cardapio-produto-rodape">
+                    <strong class="cardapio-produto-preco">
+                      Preço a confirmar
+                    </strong>
+
+                    <button
+                      type="button"
+                      class="btn-adicionar-carrinho"
+                      data-produto="bebida-agua"
+                      disabled
+                    >
+                      <i class="bi bi-plus-lg"></i>
+                      <span data-i18n="carrinhoAdicionar">Adicionar</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+          <!-- ==================================================
+                SEÇÃO 06 - OUTRAS DELÍCIAS
+            ================================================== -->
+
+          <section
+            class="cardapio-secao secao-outras-delicias"
+            id="outras-delicias"
+          >
+            <!-- CABEÇALHO DA SEÇÃO -->
+            <div class="cardapio-secao-cabecalho">
+              <span
+                class="cardapio-subtitulo"
+                data-i18n="outrasDeliciasSubtitulo"
+              >
+                Novidades da Lelé
+              </span>
+
+              <h2 data-i18n="outrasDeliciasTitulo">Outras Delícias</h2>
+
+              <p data-i18n="outrasDeliciasDescricao">
+                Descubra outras opções especiais preparadas pela Lelé da Cuca.
+                Confira as novidades disponíveis em nosso cardápio.
+              </p>
+            </div>
+
+            <!-- ÁREA DE PRODUTOS DINÂMICOS -->
+            <div
+              class="cardapio-produtos-grid"
+              id="listaOutrasDelicias"
+              aria-live="polite"
+            >
+              <!--
+                        Os produtos desta categoria serão
+                        carregados pelo JavaScript.
+
+                        Futuramente, o Sistema da Loja
+                        permitirá cadastrar produtos como:
+
+                        - Sobremesas
+                        - Quentinhos
+                        - Cremes
+                        - Salgados
+                        - Produtos especiais
+                        - Outras novidades
+
+                        Cada produto poderá conter:
+
+                        - ID
+                        - Nome
+                        - Descrição
+                        - Imagem
+                        - Preço
+                        - Disponibilidade
+                        - Categoria
+                    -->
+            </div>
+
+            <!-- MENSAGEM QUANDO NÃO HOUVER PRODUTOS -->
+            <div class="cardapio-categoria-vazia" id="outrasDeliciasVazia">
+              <div class="categoria-vazia-icone">
+                <i class="bi bi-bag-heart"></i>
+              </div>
+
+              <h3 data-i18n="outrasDeliciasVaziaTitulo">Novidades em breve!</h3>
+
+              <p data-i18n="outrasDeliciasVaziaTexto">
+                Estamos preparando novas delícias para você. Fique de olho em
+                nosso cardápio!
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- ==================================================
+           04. CARRINHO STICKY À DIREITA
+      ================================================== -->
+        <aside class="cardapio-carrinho" aria-labelledby="tituloCarrinho">
+          <div class="carrinho-painel">
+            <div class="carrinho-cabecalho">
+              <h2 id="tituloCarrinho">
+                <i class="bi bi-cart3" aria-hidden="true"></i> <span data-i18n="carrinhoTitulo">Meu Carrinho</span>
+              </h2>
+              <span class="carrinho-contador" id="contadorCarrinho"
+                >0 itens</span
+              >
+            </div>
+            <div class="carrinho-itens" id="itensCarrinho" aria-live="polite">
+              <p class="carrinho-vazio">
+                Seu carrinho está vazio. Escolha um produto para começar.
+              </p>
+            </div>
+            <div class="carrinho-resumo">
+              <div class="carrinho-subtotal">
+                <span data-i18n="carrinhoSubtotal">Subtotal</span>
+                <strong id="subtotalCarrinho">R$ 0,00</strong>
+              </div>
+              <p class="carrinho-observacao" data-i18n="carrinhoObservacao">
+                Taxas de entrega e horário de recebimento serão definidos na
+                finalização.
+              </p>
+              <a
+                href="./pedido.html"
+                class="carrinho-finalizar"
+                id="continuarPedido"
+                aria-disabled="true"
+              >
+                <span data-i18n="carrinhoContinuar">Continuar pedido</span>
+                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- 05. RODAPÉ COMPARTILHADO COM A HOME -->
+    <footer class="footer">
+      <!--* DECORAÇÕES *-->
+      <div class="footer-decoracao" aria-hidden="true">
+        <span class="footer-forma footer-forma-1"></span>
+        <span class="footer-forma footer-forma-2"></span>
+      </div>
+      <div class="footer-container">
+        <!--* ==========================================*
+*                IDENTIDADE*
+*            =========================================== *-->
+        <div class="footer-identidade">
+          <a
+            href="#"
+            class="footer-logo"
+            id="footerLogoTopo"
+            aria-label="Voltar ao início"
+          >
+            <img src="../IMG/Logo_Lele.png" alt="Lelé da Cuca" />
+          </a>
+          <p data-i18n="footerDescricao">
+            Comida feita com carinho e aquele sabor caseiro que você conhece e
+            ama.
+          </p>
+          <!--* REDES SOCIAIS *-->
+          <div class="footer-redes">
+            <a
+              href="#"
+              class="footer-rede"
+              aria-label="Instagram"
+              title="Instagram"
+            >
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a
+              href="#"
+              class="footer-rede"
+              aria-label="Facebook"
+              title="Facebook"
+            >
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a
+              href="#"
+              class="footer-rede"
+              aria-label="WhatsApp"
+              title="WhatsApp"
+            >
+              <i class="bi bi-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+        <!--* ==========================================*
+*                NAVEGAÇÃO*
+*            =========================================== *-->
+        <div class="footer-coluna">
+          <span class="footer-label" data-i18n="footerNavegacao">
+            Navegação
+          </span>
+          <nav class="footer-links">
+            <a href="../index.html" data-i18n="inicio"> Início </a>
+            <a href="./cardapio.html" data-i18n="cardapio"> Cardápio </a>
+            <a href="./pedido.html" data-i18n="pedidos"> Pedidos </a>
+            <a href="./sobre.html" data-i18n="sobre"> Sobre </a>
+            <a href="./contato.html" data-i18n="contato"> Contato </a>
+          </nav>
+        </div>
+        <!--* ==========================================*
+*                CONTATO*
+*            =========================================== *-->
+        <div class="footer-coluna">
+          <span class="footer-label" data-i18n="footerContato">
+            Fale conosco
+          </span>
+          <div class="footer-contatos">
+            <!--* TELEFONE *-->
+            <a href="tel:+5500000000000">
+              <span class="footer-contato-icone">
+                <i class="bi bi-telephone"></i>
+              </span>
+              <div>
+                <small data-i18n="telefone"> Telefone </small>
+                <strong> (00) 00000-0000 </strong>
+              </div>
+            </a>
+            <!--* WHATSAPP *-->
+            <a href="#">
+              <span class="footer-contato-icone">
+                <i class="bi bi-whatsapp"></i>
+              </span>
+              <div>
+                <small> WhatsApp </small>
+                <strong> (00) 00000-0000 </strong>
+              </div>
+            </a>
+            <!--* E-MAIL *-->
+            <a href="mailto:contato@exemplo.com">
+              <span class="footer-contato-icone">
+                <i class="bi bi-envelope"></i>
+              </span>
+              <div>
+                <small> E-mail </small>
+                <strong> contato@exemplo.com </strong>
+              </div>
+            </a>
+          </div>
+        </div>
+        <!--* ==========================================*
+*                HORÁRIOS*
+*            =========================================== *-->
+        <div class="footer-coluna">
+          <span class="footer-label" data-i18n="footerHorarios">
+            Horários
+          </span>
+          <div class="footer-horarios">
+            <!--* ALMOÇO *-->
+            <div class="footer-horario">
+              <div class="footer-horario-icone almoco">☀️</div>
+              <div>
+                <strong data-i18n="footerAlmoco"> Almoço </strong>
+                <span> 11h30 — 14h </span>
+              </div>
+            </div>
+            <!--* NOITE *-->
+            <div class="footer-horario">
+              <div class="footer-horario-icone noite">🌙</div>
+              <div>
+                <strong data-i18n="footerHamburgueres"> Hambúrgueres </strong>
+                <span> 19h — 22h </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--* ==========================================*
+*            PARTE INFERIOR*
+*        =========================================== *-->
+      <div class="footer-inferior">
+        <div class="footer-inferior-container">
+          <p>
+            © 2026
+            <strong>Lelé da Cuca.</strong>
+            <span data-i18n="footerDireitos">
+              Todos os direitos reservados.
+            </span>
+          </p>
+          <p class="footer-mensagem">
+            <span data-i18n="footerFeito"> Feito com carinho </span>
+            <span>🍴</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+    <!-- 06. VOLTAR AO TOPO -->
+    <button
+      class="voltar-topo"
+      id="voltarTopo"
+      type="button"
+      aria-label="Voltar ao topo"
+    >
+      ↑
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../JS/cardapio.js"></script>
+  </body>
+</html>

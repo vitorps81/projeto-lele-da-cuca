@@ -1,0 +1,693 @@
+/* 01. Estrutura geral */
+
+.horarios-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+    color: var(--cor-texto);
+}
+
+/* 02. Cabeçalho */
+
+.horarios-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.horarios-cabecalho h1 {
+    margin: 0 0 8px;
+    color: var(--verde);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.horarios-cabecalho p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* 03. Botões */
+
+.horarios-botao-principal,
+.horarios-botao-secundario,
+.horarios-botao-excluir {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.horarios-botao-principal {
+    background: var(--verde);
+    color: var(--cor-fundo);
+    border-color: var(--verde);
+    white-space: nowrap;
+}
+
+.horarios-botao-principal:hover {
+    background: var(--verde-hover);
+    border-color: var(--verde-hover);
+    transform: translateY(-1px);
+}
+
+.horarios-botao-principal span {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.horarios-botao-secundario {
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    border-color: var(--borda);
+}
+
+.horarios-botao-secundario:hover {
+    border-color: var(--verde);
+    color: var(--verde);
+}
+
+.horarios-botao-excluir {
+    background: var(--erro);
+    color: #fff;
+}
+
+.horarios-botao-excluir:hover {
+    filter: brightness(0.9);
+}
+
+/* 04. Indicadores */
+
+.horarios-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.horarios-indicador {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 22px;
+    background: var(--card-fundo);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    box-shadow: var(--sombra-card);
+}
+
+.horarios-indicador-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.horarios-indicador-conteudo > span {
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.horarios-indicador-conteudo strong {
+    color: var(--verde);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.horarios-indicador-conteudo small {
+    color: var(--cor-texto-secundario);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.horarios-indicador-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--verde) 12%, transparent);
+    color: var(--verde);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+/* 05. Conteúdo */
+
+.horarios-conteudo {
+    padding: 24px;
+    background: var(--cor-superficie);
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    box-shadow: var(--sombra-card);
+}
+
+.horarios-conteudo-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.horarios-conteudo-cabecalho h2 {
+    margin: 0 0 6px;
+    color: var(--verde);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.horarios-conteudo-cabecalho p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.horarios-contador {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    background: var(--cor-fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* 06. Cards de horários */
+
+.horarios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.horarios-card {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    min-width: 0;
+    padding: 20px;
+    background: var(--card-fundo);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.horarios-card:hover {
+    border-color: var(--verde);
+    box-shadow: var(--sombra-card);
+}
+
+.horarios-card.lotado {
+    border-color: color-mix(in srgb, var(--erro) 40%, var(--borda));
+}
+
+.horarios-card.inativo {
+    background: var(--cor-fundo);
+}
+
+.horarios-card-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.horarios-card-hora {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.horarios-card-hora h3 {
+    margin: 0;
+    color: var(--cor-texto);
+    font-size: 27px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.horarios-card-icone {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--verde) 12%, transparent);
+    color: var(--verde);
+    font-size: 25px;
+}
+
+/* 07. Switch */
+
+.horarios-switch {
+    position: relative;
+    flex-shrink: 0;
+    width: 42px;
+    height: 24px;
+    padding: 3px;
+    background: #888;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background 0.25s;
+}
+
+.horarios-switch span {
+    display: block;
+    width: 18px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s;
+}
+
+.horarios-switch.ativo {
+    background: var(--verde);
+}
+
+.horarios-switch.ativo span {
+    transform: translateX(18px);
+}
+
+/* 08. Status */
+
+.horarios-card-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.horarios-card-status span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.horarios-card-status.disponivel {
+    color: var(--sucesso);
+}
+
+.horarios-card-status.lotado {
+    color: var(--erro);
+}
+
+.horarios-card-status.inativo {
+    color: var(--cor-texto-secundario);
+}
+
+/* 09. Capacidade */
+
+.horarios-card-capacidade {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.horarios-card-capacidade-linha {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.horarios-card-capacidade-linha span {
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+}
+
+.horarios-card-capacidade-linha strong {
+    color: var(--cor-texto);
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.horarios-barra {
+    height: 8px;
+    background: var(--borda);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.horarios-barra-preenchimento {
+    height: 100%;
+    background: var(--verde);
+    border-radius: 20px;
+    transition: width 0.3s, background 0.3s;
+}
+
+.horarios-card.lotado .horarios-barra-preenchimento {
+    background: var(--erro);
+}
+
+.horarios-card.inativo .horarios-barra-preenchimento {
+    background: #888;
+}
+
+.horarios-card-capacidade p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+}
+
+/* 10. Ações dos cards */
+
+.horarios-card-acoes {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid var(--borda);
+}
+
+.horarios-card-editar,
+.horarios-card-excluir {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.horarios-card-editar {
+    flex: 1;
+    color: var(--laranja);
+}
+
+.horarios-card-editar:hover {
+    background: var(--laranja);
+    color: var(--cor-fundo);
+}
+
+.horarios-card-excluir {
+    color: var(--erro);
+}
+
+.horarios-card-excluir:hover:not(:disabled) {
+    background: var(--erro);
+    color: #fff;
+}
+
+.horarios-card-excluir:disabled {
+    color: var(--cor-texto-secundario);
+    border-color: var(--borda);
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* 11. Adicionar horário */
+
+.horarios-card-adicionar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 235px;
+    padding: 22px;
+    background: transparent;
+    border: 2px dashed var(--borda);
+    border-radius: 12px;
+    color: var(--verde);
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.horarios-card-adicionar:hover {
+    background: color-mix(in srgb, var(--verde) 5%, transparent);
+    border-color: var(--verde);
+}
+
+.horarios-card-adicionar > span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: color-mix(in srgb, var(--verde) 12%, transparent);
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.horarios-card-adicionar strong {
+    font-size: 14px;
+}
+
+.horarios-card-adicionar small {
+    color: var(--cor-texto-secundario);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* 12. Observações */
+
+.horarios-observacao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 24px;
+    padding: 14px 16px;
+    background: var(--cor-fundo);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.horarios-observacao > span {
+    flex-shrink: 0;
+    color: var(--azul);
+    font-size: 20px;
+}
+
+.horarios-observacao p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 13. Formulário */
+
+.horarios-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.horarios-formulario-descricao {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.horarios-formulario-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.horarios-formulario-campo label {
+    color: var(--cor-texto);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.horarios-formulario-campo input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--input-fundo);
+    color: var(--cor-texto);
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.horarios-formulario-campo input:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--verde) 12%, transparent);
+}
+
+.horarios-formulario-campo input:disabled {
+    background: var(--cor-fundo);
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.horarios-formulario-campo input[aria-invalid="true"] {
+    border-color: var(--erro);
+}
+
+.horarios-formulario-campo small {
+    color: var(--cor-texto-secundario);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.horarios-erro {
+    color: var(--erro);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* 14. Informações do formulário */
+
+.horarios-formulario-ocupacao,
+.horarios-formulario-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: var(--cor-fundo);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+}
+
+.horarios-formulario-ocupacao span {
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+}
+
+.horarios-formulario-ocupacao strong {
+    color: var(--verde);
+    font-size: 20px;
+}
+
+.horarios-formulario-status strong {
+    color: var(--cor-texto);
+    font-size: 13px;
+}
+
+.horarios-formulario-status p {
+    margin: 5px 0 0;
+    color: var(--cor-texto-secundario);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.horarios-formulario-acoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--borda);
+}
+
+/* 15. Confirmação de exclusão */
+
+.horarios-confirmacao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.horarios-confirmacao-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: color-mix(in srgb, var(--erro) 12%, transparent);
+    border-radius: 50%;
+    color: var(--erro);
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.horarios-confirmacao h3 {
+    margin: 0;
+    color: var(--cor-texto);
+    font-size: 18px;
+}
+
+.horarios-confirmacao p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.horarios-confirmacao .horarios-formulario-acoes {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* 16. Notificações */
+
+.horarios-notificacao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    background: color-mix(in srgb, var(--sucesso) 8%, var(--card-fundo));
+    border: 1px solid var(--sucesso);
+    border-radius: 10px;
+    color: var(--sucesso);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.horarios-notificacao.erro {
+    background: color-mix(in srgb, var(--erro) 8%, var(--card-fundo));
+    border-color: var(--erro);
+    color: var(--erro);
+}
+
+.horarios-notificacao button {
+    padding: 0 5px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* 17. Acessibilidade */
+
+.horarios-page button:focus-visible,
+.horarios-formulario button:focus-visible,
+.horarios-confirmacao button:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 3px;
+}

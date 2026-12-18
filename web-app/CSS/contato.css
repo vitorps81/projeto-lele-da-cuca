@@ -1,0 +1,342 @@
+/* ==========================================================
+   01. CONFIGURAÇÕES GERAIS
+========================================================== */
+
+.pagina-contato {
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+.pagina-contato section {
+    padding: 90px 8%;
+}
+
+.pagina-contato .contato-etiqueta {
+    display: inline-block;
+    margin-bottom: 15px;
+
+    color: var(--laranja);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.pagina-contato h1,
+.pagina-contato h2,
+.pagina-contato h3 {
+    color: var(--cor-texto);
+}
+
+.pagina-contato p {
+    color: var(--cor-texto-secundario);
+    line-height: 1.8;
+}
+
+.pagina-contato .contato-secao-cabecalho {
+    max-width: 750px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.pagina-contato .contato-secao-cabecalho h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================================
+   02. BOTÕES
+========================================================== */
+
+.pagina-contato .contato-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 24px;
+    border-radius: 12px;
+
+    background: var(--laranja);
+    color: #ffffff;
+
+    font-weight: 600;
+    text-decoration: none;
+
+    transition:
+        background 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.pagina-contato .contato-botao:hover {
+    background: var(--laranja-hover);
+    color: #ffffff;
+
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ==========================================================
+   03. APRESENTAÇÃO
+========================================================== */
+
+.pagina-contato .contato-apresentacao {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(201, 91, 46, 0.12),
+            transparent 35%
+        ),
+        var(--cor-superficie);
+
+    text-align: center;
+}
+
+.pagina-contato .contato-apresentacao-conteudo {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.pagina-contato .contato-apresentacao h1 {
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.pagina-contato .contato-apresentacao p {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+
+/* ==========================================================
+   04. NOSSOS CONTATOS
+========================================================== */
+
+.pagina-contato .contato-canais {
+    background: var(--cor-fundo);
+}
+
+.pagina-contato .contato-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.pagina-contato .contato-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 40px 25px;
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+
+    background: var(--cor-superficie);
+    text-align: center;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.pagina-contato .contato-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--laranja);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+.pagina-contato .contato-card > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 75px;
+    height: 75px;
+    margin-bottom: 25px;
+    border-radius: 50%;
+
+    background: var(--cor-fundo);
+    color: var(--laranja);
+    font-size: 2.2rem;
+}
+
+.pagina-contato .contato-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.pagina-contato .contato-card p {
+    margin-bottom: 25px;
+}
+
+.pagina-contato .contato-card .contato-botao {
+    margin-top: auto;
+}
+
+.pagina-contato .contato-redes {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+
+    margin-top: auto;
+}
+
+.pagina-contato .contato-redes i {
+    color: var(--laranja);
+    font-size: 2rem;
+}
+
+
+/* ==========================================================
+   05. LOCALIZAÇÃO
+========================================================== */
+
+.pagina-contato .contato-localizacao {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+
+    background: var(--cor-superficie);
+}
+
+.pagina-contato .contato-localizacao h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.pagina-contato .contato-localizacao-conteudo > p {
+    margin-bottom: 25px;
+}
+
+.pagina-contato .contato-localizacao address {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-bottom: 30px;
+
+    color: var(--cor-texto);
+    font-size: 1.1rem;
+    font-style: normal;
+    line-height: 1.8;
+}
+
+.pagina-contato .contato-localizacao address i {
+    color: var(--laranja);
+    font-size: 1.5rem;
+}
+
+.pagina-contato .contato-localizacao-mapa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 350px;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+
+    background: var(--cor-fundo);
+
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+/* ==========================================================
+   07. GOOGLE MAPS
+========================================================== */
+
+.pagina-contato .contato-localizacao-mapa iframe {
+    display: block;
+    width: 100%;
+    height: 350px;
+    border: none;
+    border-radius: 20px;
+}
+
+
+/* ==========================================================
+   06. HORÁRIOS DE FUNCIONAMENTO
+========================================================== */
+
+.pagina-contato .contato-horarios {
+    background: var(--cor-fundo);
+}
+
+.pagina-contato .contato-horarios-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.pagina-contato .contato-horario-card {
+    padding: 40px 25px;
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+
+    background: var(--cor-superficie);
+    text-align: center;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.pagina-contato .contato-horario-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--laranja);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+}
+
+.pagina-contato .contato-horario-card i {
+    display: block;
+    margin-bottom: 20px;
+
+    color: var(--laranja);
+    font-size: 2.5rem;
+}
+
+.pagina-contato .contato-horario-card h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.pagina-contato .contato-horario-card p {
+    margin-bottom: 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.pagina-contato .contato-dias {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 35px 0 0;
+    text-align: center;
+}
+
+.pagina-contato .contato-dias i {
+    color: var(--laranja);
+    font-size: 1.4rem;
+}

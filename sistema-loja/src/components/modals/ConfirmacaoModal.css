@@ -1,0 +1,239 @@
+/* ==========================================================
+   01. FUNDO DO MODAL
+========================================================== */
+
+.confirmacao-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+
+/* ==========================================================
+   02. ESTRUTURA PRINCIPAL
+========================================================== */
+
+.confirmacao-modal {
+  width: 100%;
+  max-width: 440px;
+
+  padding: 28px;
+
+  border: 1px solid var(--borda);
+  border-radius: var(--radius-lg);
+
+  background: var(--card-fundo);
+  color: var(--cor-texto);
+
+  box-shadow: 0 20px 60px var(--sombra);
+
+  animation: confirmacaoModalEntrada 0.25s ease-out;
+}
+
+
+/* ==========================================================
+   03. CABEÇALHO
+========================================================== */
+
+.confirmacao-modal-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 18px;
+}
+
+.confirmacao-modal-cabecalho h2 {
+  margin: 0;
+
+  color: var(--cor-texto);
+
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+
+/* ==========================================================
+   04. ÍCONE DE ALERTA
+========================================================== */
+
+.confirmacao-modal-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid var(--aviso);
+  border-radius: 50%;
+
+  background: color-mix(
+    in srgb,
+    var(--aviso) 12%,
+    var(--card-fundo)
+  );
+
+  color: var(--aviso);
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+
+/* ==========================================================
+   05. MENSAGEM
+========================================================== */
+
+.confirmacao-modal-mensagem {
+  margin: 0 0 26px;
+
+  color: var(--cor-texto-secundario);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+
+/* ==========================================================
+   06. BOTÕES DE AÇÃO
+========================================================== */
+
+.confirmacao-modal-acoes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid var(--borda);
+}
+
+.confirmacao-modal-acoes button {
+  padding: 11px 16px;
+
+  border-radius: var(--radius-sm);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+/* ==========================================================
+   07. BOTÃO CANCELAR
+========================================================== */
+
+.confirmacao-modal-cancelar {
+  border: 1px solid var(--borda);
+
+  background: transparent;
+  color: var(--cor-texto);
+}
+
+.confirmacao-modal-cancelar:hover {
+  background: var(--linha-hover);
+  border-color: var(--laranja);
+}
+
+
+/* ==========================================================
+   08. BOTÃO CONFIRMAR
+========================================================== */
+
+.confirmacao-modal-confirmar {
+  border: 1px solid var(--erro);
+
+  background: var(--erro);
+  color: #ffffff;
+}
+
+.confirmacao-modal-confirmar:hover {
+  background: color-mix(
+    in srgb,
+    var(--erro) 85%,
+    black
+  );
+
+  border-color: var(--erro);
+}
+
+
+/* ==========================================================
+   09. INTERAÇÕES E ACESSIBILIDADE
+========================================================== */
+
+.confirmacao-modal-acoes button:hover {
+  transform: translateY(-1px);
+}
+
+.confirmacao-modal-acoes button:active {
+  transform: translateY(0);
+}
+
+.confirmacao-modal-acoes button:focus-visible {
+  outline: 2px solid var(--laranja);
+  outline-offset: 3px;
+}
+
+.confirmacao-modal-acoes button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+
+/* ==========================================================
+   10. ANIMAÇÃO DE ENTRADA
+========================================================== */
+
+@keyframes confirmacaoModalEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* ==========================================================
+   11. REDUÇÃO DE MOVIMENTO
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .confirmacao-modal {
+    animation: none;
+  }
+
+  .confirmacao-modal-acoes button {
+    transition: none;
+  }
+
+  .confirmacao-modal-acoes button:hover,
+  .confirmacao-modal-acoes button:active {
+    transform: none;
+  }
+}

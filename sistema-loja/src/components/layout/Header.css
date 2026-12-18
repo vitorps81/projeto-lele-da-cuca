@@ -1,0 +1,97 @@
+/* 01. Estrutura do cabeçalho */
+
+.main-header {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  width: 100%;
+  height: 76px;
+  min-height: 76px;
+  padding: 0 32px;
+  box-sizing: border-box;
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--borda);
+  box-shadow: 0 3px 15px var(--sombra);
+  position: relative;
+  z-index: 1;
+}
+
+/* 02. Identidade */
+
+.header-identidade {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+}
+
+.header-identidade h2 {
+  margin: 0;
+  color: var(--verde);
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+}
+
+.header-identidade span {
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* 03. Ações */
+
+.header-acoes {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-left: auto;
+}
+
+.header-area {
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* 04. Alternância de tema */
+
+.header-theme-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-size: 20px;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.header-theme-button:hover {
+  transform: rotate(15deg) scale(1.08);
+  box-shadow: 0 5px 15px var(--sombra);
+}
+
+/* 05. Acessibilidade */
+
+.header-theme-button:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-theme-button {
+    transition: none;
+  }
+
+  .header-theme-button:hover {
+    transform: none;
+  }
+}

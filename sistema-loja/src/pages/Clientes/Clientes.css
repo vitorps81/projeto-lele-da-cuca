@@ -1,0 +1,780 @@
+/* 01. Estrutura */
+
+.clientes-pagina {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    width: 100%;
+    min-width: 0;
+    color: var(--cor-texto);
+}
+
+/* 02. Cabeçalho */
+
+.clientes-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.clientes-cabecalho h1 {
+    margin: 0 0 8px;
+    color: var(--cor-texto);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.clientes-cabecalho p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+}
+
+.clientes-novo-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--verde);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.clientes-novo-botao > span {
+    font-size: 22px;
+    line-height: 1;
+}
+
+.clientes-novo-botao:not(:disabled):hover {
+    background: var(--verde-hover);
+    transform: translateY(-2px);
+}
+
+[data-theme="dark"] .clientes-novo-botao {
+    color: #12150F;
+}
+
+/* 03. Indicadores */
+
+.clientes-indicadores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.clientes-indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--card-fundo);
+    box-shadow: var(--sombra-card);
+    transition: transform 0.2s;
+}
+
+.clientes-indicador:hover {
+    transform: translateY(-3px);
+}
+
+.clientes-indicador-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.clientes-indicador-topo > span:first-child {
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.clientes-indicador-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--verde) 12%, transparent);
+    color: var(--verde);
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.clientes-indicador > strong {
+    color: var(--cor-texto);
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+/* 04. Conteúdo */
+
+.clientes-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-lg);
+    background: var(--card-fundo);
+    box-shadow: var(--sombra-card);
+}
+
+.clientes-conteudo-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.clientes-conteudo-cabecalho h2 {
+    margin: 0 0 7px;
+    color: var(--cor-texto);
+    font-size: 20px;
+}
+
+.clientes-conteudo-cabecalho p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+}
+
+/* 05. Pesquisa */
+
+.clientes-filtros {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.clientes-pesquisa {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.clientes-pesquisa label {
+    color: var(--cor-texto);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.clientes-pesquisa input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    outline: none;
+    background: var(--input-fundo);
+    color: var(--cor-texto);
+    font-size: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.clientes-pesquisa input::placeholder {
+    color: var(--cor-texto-secundario);
+}
+
+.clientes-pesquisa input:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--verde) 12%, transparent);
+}
+
+.clientes-limpar-botao {
+    height: 44px;
+    padding: 0 17px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.clientes-limpar-botao:not(:disabled):hover {
+    background: var(--linha-hover);
+}
+
+/* 06. Tabela */
+
+.clientes-tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+}
+
+.clientes-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+}
+
+.clientes-tabela th {
+    padding: 16px;
+    background: var(--tabela-cabecalho);
+    color: var(--cor-texto);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.clientes-tabela td {
+    padding: 17px 16px;
+    border-top: 1px solid var(--borda);
+    color: var(--cor-texto);
+    vertical-align: middle;
+}
+
+.clientes-tabela tbody tr {
+    transition: background 0.2s;
+}
+
+.clientes-tabela tbody tr:hover {
+    background: var(--linha-hover);
+}
+
+/* 07. Identificação */
+
+.clientes-identificacao {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.clientes-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--verde) 14%, transparent);
+    color: var(--verde);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.clientes-identificacao-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.clientes-identificacao-texto strong {
+    color: var(--cor-texto);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.clientes-identificacao-texto span {
+    color: var(--cor-texto-secundario);
+    font-size: 11px;
+}
+
+.clientes-pedidos-quantidade {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--verde) 12%, transparent);
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* 08. Ações */
+
+.clientes-acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.clientes-acao-botao {
+    padding: 8px 12px;
+    border: 1px solid var(--verde);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.clientes-acao-botao:not(:disabled):hover {
+    background: var(--verde);
+    color: #fff;
+}
+
+.clientes-editar-botao {
+    border-color: var(--laranja);
+    color: var(--laranja);
+}
+
+.clientes-editar-botao:not(:disabled):hover {
+    background: var(--laranja);
+    color: #fff;
+}
+
+[data-theme="dark"] .clientes-acao-botao:not(:disabled):hover {
+    color: #12150F;
+}
+
+.clientes-novo-botao:disabled,
+.clientes-limpar-botao:disabled,
+.clientes-acao-botao:disabled,
+.clientes-modal-salvar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.clientes-pagina button:focus-visible {
+    outline: 2px solid var(--laranja);
+    outline-offset: 3px;
+}
+
+/* 09. Avisos */
+
+.clientes-tabela .clientes-sem-resultados {
+    padding: 45px 20px;
+    color: var(--cor-texto-secundario);
+    text-align: center;
+}
+
+.clientes-observacao {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* 10. Estrutura dos modais */
+
+.clientes-formulario,
+.clientes-detalhes {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.clientes-modal-secao {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--card-fundo);
+}
+
+.clientes-modal-secao h3 {
+    margin: 0;
+    color: var(--verde);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.clientes-modal-secao > p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.clientes-modal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 6px;
+}
+
+/* 11. Campos do formulário */
+
+.clientes-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.clientes-campo-completo {
+    grid-column: 1 / -1;
+}
+
+.clientes-campo label {
+    color: var(--cor-texto);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.clientes-obrigatorio {
+    color: var(--erro, #DC3545);
+}
+
+.clientes-campo input,
+.clientes-campo textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    outline: none;
+    background: var(--input-fundo);
+    color: var(--cor-texto);
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.clientes-campo input {
+    min-height: 44px;
+}
+
+.clientes-campo textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.clientes-campo input::placeholder,
+.clientes-campo textarea::placeholder {
+    color: var(--cor-texto-secundario);
+    opacity: 0.8;
+}
+
+.clientes-campo input:hover,
+.clientes-campo textarea:hover {
+    border-color: var(--verde);
+}
+
+.clientes-campo input:focus,
+.clientes-campo textarea:focus {
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--verde) 12%, transparent);
+}
+
+.clientes-campo input[aria-invalid="true"] {
+    border-color: var(--erro, #DC3545);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--erro, #DC3545) 10%, transparent);
+}
+
+.clientes-campo-erro {
+    margin: 0;
+    color: var(--erro, #DC3545);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.clientes-contador {
+    align-self: flex-end;
+    color: var(--cor-texto-secundario);
+    font-size: 11px;
+}
+
+/* 12. Botões dos modais */
+
+.clientes-modal-acoes {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid var(--borda);
+}
+
+.clientes-modal-cancelar,
+.clientes-modal-salvar {
+    padding: 12px 20px;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.clientes-modal-cancelar {
+    border: 1px solid var(--borda);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+}
+
+.clientes-modal-cancelar:hover {
+    background: var(--linha-hover);
+    border-color: var(--laranja);
+}
+
+.clientes-modal-salvar {
+    border: 1px solid var(--verde);
+    background: var(--verde);
+    color: #fff;
+}
+
+.clientes-modal-salvar:not(:disabled):hover {
+    background: var(--verde-hover);
+    border-color: var(--verde-hover);
+}
+
+[data-theme="dark"] .clientes-modal-salvar {
+    color: #12150F;
+}
+
+/* 13. Perfil do cliente */
+
+.clientes-perfil {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--verde) 7%, var(--card-fundo));
+}
+
+.clientes-avatar-grande {
+    width: 76px;
+    height: 76px;
+    font-size: 26px;
+}
+
+.clientes-perfil > div:last-child {
+    min-width: 0;
+}
+
+.clientes-perfil h3 {
+    margin: 0 0 6px;
+    color: var(--cor-texto);
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.clientes-perfil p {
+    margin: 0 0 10px;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+}
+
+.clientes-perfil > div > span {
+    display: inline-flex;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--verde) 12%, transparent);
+    color: var(--verde);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* 14. Indicadores individuais */
+
+.clientes-detalhes-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.clientes-detalhes-indicadores article {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    min-width: 0;
+    padding: 18px 14px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--card-fundo);
+}
+
+.clientes-detalhes-indicadores span {
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.clientes-detalhes-indicadores strong {
+    color: var(--verde);
+    font-size: 20px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* 15. Dados cadastrais */
+
+.clientes-dados {
+    margin: 6px 0 0;
+}
+
+.clientes-dados > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.clientes-dados dt {
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.clientes-dados dd {
+    margin: 0;
+    color: var(--cor-texto);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.clientes-modal-secao .clientes-detalhes-observacoes {
+    color: var(--cor-texto);
+    font-size: 13px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* 16. Histórico de pedidos */
+
+.clientes-historico-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 130px;
+    padding: 22px;
+    border: 1px dashed var(--borda);
+    border-radius: var(--radius);
+    background: var(--cor-fundo);
+    text-align: center;
+}
+
+.clientes-historico-vazio > span {
+    color: var(--verde);
+    font-size: 32px;
+    line-height: 1;
+}
+
+.clientes-historico-vazio strong {
+    color: var(--cor-texto);
+    font-size: 14px;
+}
+
+.clientes-historico-vazio p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+}
+
+.clientes-historico-status {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.clientes-historico-status.finalizado {
+    background: color-mix(in srgb, var(--sucesso) 12%, transparent);
+    color: var(--sucesso);
+}
+
+.clientes-historico-status.cancelado {
+    background: color-mix(in srgb, var(--erro) 12%, transparent);
+    color: var(--erro);
+}
+
+.clientes-historico-status.andamento {
+    background: color-mix(in srgb, var(--aviso) 12%, transparent);
+    color: var(--aviso);
+}
+
+/* 17. Notificações */
+
+.clientes-notificacao {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--sucesso);
+    border-radius: var(--radius);
+    background: var(--card-fundo);
+    color: var(--cor-texto);
+    box-shadow: 0 8px 25px var(--sombra);
+    font-size: 13px;
+    font-weight: 600;
+    animation: clientesNotificacaoEntrada 0.3s ease;
+}
+
+.clientes-notificacao-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sucesso) 14%, transparent);
+    color: var(--sucesso);
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.clientes-notificacao button {
+    padding: 0 4px;
+    border: none;
+    background: transparent;
+    color: var(--cor-texto-secundario);
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.clientes-notificacao button:hover {
+    color: var(--cor-texto);
+}
+
+@keyframes clientesNotificacaoEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

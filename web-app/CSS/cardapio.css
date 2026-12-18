@@ -1,0 +1,707 @@
+/* =========================================================
+   CARDÁPIO - LELÉ DA CUCA
+   ETAPA 14.5 - ESTILIZAÇÃO DESKTOP
+
+   01. Variáveis e temas
+   02. Apresentação e categorias
+   03. Layout principal
+   04. Seções e tabela de marmitas
+   05. Cards de produtos
+   06. Carrinho lateral
+   07. Porções, bebidas e outras delícias
+   08. Interações e acessibilidade
+
+   OBSERVAÇÃO:
+   A responsividade será desenvolvida posteriormente.
+========================================================= */
+
+
+/* =========================================================
+   01. VARIÁVEIS E TEMAS
+========================================================= */
+
+.pagina-cardapio {
+    --card-fundo: #fff9ec;
+    --card-superficie: #ffffff;
+    --card-superficie-suave: #f9f1df;
+    --card-texto: #35251a;
+    --card-texto-secundario: #73665a;
+    --card-verde: #315a32;
+    --card-verde-hover: #244526;
+    --card-laranja: #e58c35;
+    --card-borda: #e9ddc9;
+    --card-sombra: 0 12px 35px rgba(55, 37, 20, 0.08);
+
+    background: var(--card-fundo);
+    color: var(--card-texto);
+    min-height: 100vh;
+    padding: 55px 5% 100px;
+}
+
+/* Compatibilidade com data-theme no HTML ou no :root */
+
+:root[data-theme="dark"] .pagina-cardapio,
+html[data-theme="dark"] .pagina-cardapio,
+body[data-theme="dark"] .pagina-cardapio {
+    --card-fundo: #171c16;
+    --card-superficie: #252c22;
+    --card-superficie-suave: #30392c;
+    --card-texto: #f8f0e2;
+    --card-texto-secundario: #c5bdaf;
+    --card-verde: #75a66c;
+    --card-verde-hover: #91be87;
+    --card-laranja: #efa34e;
+    --card-borda: #43503e;
+    --card-sombra: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.pagina-cardapio *,
+.pagina-cardapio *::before,
+.pagina-cardapio *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   02. APRESENTAÇÃO E CATEGORIAS
+========================================================= */
+
+.cardapio-apresentacao {
+    max-width: 1250px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.cardapio-subtitulo,
+.cardapio-etiqueta {
+    display: inline-block;
+    color: var(--card-laranja);
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.cardapio-apresentacao h1 {
+    color: var(--card-verde);
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 800;
+    margin: 12px 0 15px;
+}
+
+.cardapio-apresentacao > p {
+    color: var(--card-texto-secundario);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin: 0 auto 30px;
+    max-width: 680px;
+}
+
+.cardapio-categorias {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.cardapio-categorias a,
+.cardapio-categorias .categoria-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    padding: 10px 20px;
+    border: 1px solid var(--card-borda);
+    border-radius: 30px;
+    background: var(--card-superficie);
+    color: var(--card-texto);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.cardapio-categorias a:hover,
+.cardapio-categorias a:focus-visible {
+    background: var(--card-verde);
+    color: var(--card-superficie);
+    border-color: var(--card-verde);
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   03. LAYOUT PRINCIPAL
+========================================================= */
+
+.cardapio-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    align-items: start;
+    gap: 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.cardapio-conteudo {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 42px;
+}
+
+/* Facilita a navegação por âncoras */
+.cardapio-secao {
+    scroll-margin-top: 115px;
+}
+
+
+/* =========================================================
+   04. SEÇÕES E TABELA DE MARMITAS
+========================================================= */
+
+.cardapio-secao {
+    background: var(--card-superficie);
+    border: 1px solid var(--card-borda);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--card-sombra);
+}
+
+.cardapio-secao-cabecalho {
+    margin-bottom: 26px;
+}
+
+.cardapio-secao-cabecalho h2 {
+    color: var(--card-verde);
+    font-size: 1.85rem;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.cardapio-secao-cabecalho p {
+    color: var(--card-texto-secundario);
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Marmitas */
+
+.cardapio-marmitas {
+    border-top: 5px solid var(--card-verde);
+}
+
+.cardapio-aviso {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--card-superficie-suave);
+    color: var(--card-texto);
+    border-left: 4px solid var(--card-laranja);
+    border-radius: 10px;
+    padding: 15px 18px;
+    margin-bottom: 25px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.cardapio-aviso i {
+    color: var(--card-laranja);
+    font-size: 1.2rem;
+}
+
+.cardapio-tabela-container {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--card-borda);
+    border-radius: 15px;
+}
+
+.cardapio-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--card-texto);
+}
+
+.cardapio-tabela caption {
+    caption-side: top;
+    padding: 12px 16px;
+    color: var(--card-texto-secundario);
+    background: var(--card-superficie-suave);
+    font-size: 0.85rem;
+}
+
+.cardapio-tabela thead {
+    background: #315a32;
+    color: #ffffff;
+}
+
+.cardapio-tabela th {
+    padding: 16px 20px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.cardapio-tabela td {
+    padding: 15px 20px;
+    border-bottom: 1px solid var(--card-borda);
+}
+
+.cardapio-tabela tbody tr:nth-child(even) {
+    background: var(--card-superficie-suave);
+}
+
+.cardapio-tabela tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.cardapio-marmita-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--card-borda);
+    color: var(--card-texto);
+}
+
+.cardapio-marmita-rodape strong {
+    color: var(--card-verde);
+}
+
+
+/* =========================================================
+   05. CARDS DOS PRODUTOS
+========================================================= */
+
+/* Compatível com os dois nomes de lista utilizados no HTML */
+
+.cardapio-produtos-lista,
+.cardapio-produtos-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+}
+
+.cardapio-produto {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 22px;
+    align-items: center;
+    background: var(--card-superficie);
+    border: 1px solid var(--card-borda);
+    border-radius: 18px;
+    padding: 16px;
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.cardapio-produto:hover {
+    transform: translateY(-3px);
+    border-color: var(--card-laranja);
+    box-shadow: var(--card-sombra);
+}
+
+.cardapio-produto-imagem {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 165px;
+    overflow: hidden;
+    border-radius: 14px;
+    background: var(--card-superficie-suave);
+}
+
+.cardapio-produto-imagem img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 8px;
+    transition: transform 0.35s ease;
+}
+
+.cardapio-produto:hover .cardapio-produto-imagem img {
+    transform: scale(1.06);
+}
+
+/* Ícones provisórios de porções e bebidas */
+
+.cardapio-produto-imagem > i {
+    color: var(--card-verde);
+    font-size: 4rem;
+}
+
+.cardapio-produto-info {
+    min-width: 0;
+}
+
+.cardapio-produto-info h3 {
+    color: var(--card-texto);
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.4;
+    margin: 0 0 10px;
+}
+
+.cardapio-produto-info p {
+    color: var(--card-texto-secundario);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin: 0 0 18px;
+}
+
+.cardapio-produto-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.cardapio-produto-preco {
+    color: var(--card-verde);
+    font-size: 1.05rem;
+    font-weight: 800;
+}
+
+/* Botões de adicionar */
+
+.cardapio-adicionar,
+.btn-adicionar-carrinho {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    background: #315a32;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.cardapio-adicionar:not(:disabled):hover,
+.btn-adicionar-carrinho:not(:disabled):hover {
+    background: #244526;
+    transform: translateY(-2px);
+}
+
+.cardapio-adicionar:disabled,
+.btn-adicionar-carrinho:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================================
+   06. CARRINHO LATERAL DIREITO
+========================================================= */
+
+/*
+   A coluna do carrinho permanece na lateral.
+   O painel interno acompanha a rolagem.
+*/
+
+.cardapio-carrinho {
+    min-width: 0;
+    align-self: stretch;
+}
+
+.carrinho-painel {
+    position: sticky;
+    top: 25px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 50px);
+    overflow: hidden;
+    background: var(--card-superficie);
+    border: 1px solid var(--card-borda);
+    border-radius: 22px;
+    box-shadow: var(--card-sombra);
+}
+
+.carrinho-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 23px;
+    background: #315a32;
+    color: #ffffff;
+}
+
+.carrinho-cabecalho h2 {
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.carrinho-contador {
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.carrinho-itens {
+    flex: 1;
+    min-height: 130px;
+    overflow-y: auto;
+    padding: 20px;
+    scrollbar-width: thin;
+}
+
+.carrinho-vazio {
+    color: var(--card-texto-secundario);
+    text-align: center;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin: 20px 0;
+}
+
+.carrinho-resumo {
+    padding: 22px;
+    border-top: 1px solid var(--card-borda);
+    background: var(--card-superficie-suave);
+}
+
+.carrinho-subtotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--card-texto);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.carrinho-subtotal strong {
+    color: var(--card-verde);
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.carrinho-observacao {
+    color: var(--card-texto-secundario);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.carrinho-finalizar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    background: #315a32;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 800;
+    transition: 0.25s ease;
+}
+
+.carrinho-finalizar:not([aria-disabled="true"]):hover {
+    background: #244526;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.carrinho-finalizar[aria-disabled="true"] {
+    opacity: 0.55;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   07. PORÇÕES, BEBIDAS E OUTRAS DELÍCIAS
+========================================================= */
+
+.secao-extras,
+.secao-bebidas,
+.secao-outras-delicias {
+    border-top: 5px solid var(--card-laranja);
+}
+
+/* Categoria sem produtos cadastrados */
+
+.cardapio-categoria-vazia {
+    padding: 40px 25px;
+    border: 2px dashed var(--card-borda);
+    border-radius: 18px;
+    background: var(--card-superficie-suave);
+    text-align: center;
+}
+
+.categoria-vazia-icone {
+    color: var(--card-laranja);
+    font-size: 3.2rem;
+    margin-bottom: 15px;
+}
+
+.cardapio-categoria-vazia h3 {
+    color: var(--card-verde);
+    font-size: 1.4rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.cardapio-categoria-vazia p {
+    color: var(--card-texto-secundario);
+    max-width: 450px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* Quando o JS carregar produtos, poderá aplicar
+   o atributo hidden à mensagem de categoria vazia. */
+
+.cardapio-categoria-vazia[hidden] {
+    display: none;
+}
+
+
+/* =========================================================
+   08. INTERAÇÕES E ACESSIBILIDADE
+========================================================= */
+
+.pagina-cardapio a:focus-visible,
+.pagina-cardapio button:focus-visible {
+    outline: 3px solid var(--card-laranja);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-cardapio *,
+    .pagina-cardapio *::before,
+    .pagina-cardapio *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   ETAPA 14.6 - CARRINHO INTERATIVO
+========================================================= */
+
+.carrinho-item {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--card-borda);
+}
+
+.carrinho-item:last-child {
+    border-bottom: none;
+}
+
+.carrinho-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.carrinho-item-info strong {
+    color: var(--card-texto);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.carrinho-item-info span {
+    color: var(--card-verde);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.carrinho-item-controles {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.carrinho-acao {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--card-borda);
+    border-radius: 9px;
+    background: var(--card-superficie-suave);
+    color: var(--card-texto);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.carrinho-acao:hover {
+    background: var(--card-verde);
+    color: #ffffff;
+}
+
+.carrinho-item-quantidade {
+    min-width: 25px;
+    text-align: center;
+    color: var(--card-texto);
+    font-weight: 800;
+}
+
+.carrinho-acao[data-acao-carrinho="remover"] {
+    margin-left: auto;
+    color: #c94c42;
+}
+
+.carrinho-acao[data-acao-carrinho="remover"]:hover {
+    background: #c94c42;
+    color: #ffffff;
+}
+
+.cardapio-aviso-demo {
+    display: inline-block;
+    margin: 20px auto 0;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: #fff0ce;
+    border: 1px solid #e8b96d;
+    color: #704719;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.carrinho-desabilitado {
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   FIM DO CSS - CARDÁPIO
+========================================================= */
+
+/* Produto indisponível ou ainda não cadastrado na API */
+.cardapio-produto-indisponivel {
+  opacity: 0.6;
+}
+
+.cardapio-produto-indisponivel .cardapio-produto-preco {
+  font-size: 0.85rem;
+}

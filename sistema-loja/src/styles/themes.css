@@ -1,0 +1,101 @@
+/* ==========================================================
+   01. VARIÁVEIS — TEMA CLARO
+========================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Fundos e superfícies */
+  --cor-fundo: #FFF8E7;
+  --cor-superficie: #FFFDF0;
+
+  /* Textos */
+  --cor-texto: #183A0B;
+  --cor-texto-secundario: #5B5B4B;
+
+  /* Cores da identidade visual */
+  --verde: #264D0B;
+  --verde-hover: #3F681C;
+
+  --laranja: #C95B2E;
+  --laranja-hover: #A94B14;
+
+  --azul: #6689C0;
+
+  /* Bordas e sombras */
+  --borda: #E5D8BA;
+  --sombra: rgba(0, 0, 0, 0.10);
+
+  /* Componentes do sistema */
+  --card-fundo: #FFFFFF;
+  --input-fundo: #FFFFFF;
+  --tabela-cabecalho: #F4EBD8;
+  --linha-hover: #F7F0DF;
+
+  /* Navegação */
+  --sidebar-fundo: #264D0B;
+  --sidebar-texto: #FFF8E7;
+  --sidebar-hover: #3F681C;
+  --sidebar-ativo: #C95B2E;
+
+  /* Estados */
+  --sucesso: #198754;
+  --erro: #DC3545;
+  --aviso: #D99A24;
+  --informacao: #6689C0;
+
+  /* Padrões visuais */
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 18px;
+
+  --sombra-card:
+    0 4px 15px var(--sombra);
+}
+
+/* ==========================================================
+   02. VARIÁVEIS — TEMA ESCURO
+========================================================== */
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Fundos e superfícies */
+  --cor-fundo: #12150F;
+  --cor-superficie: #1C2118;
+
+  /* Textos */
+  --cor-texto: #F7F1DF;
+  --cor-texto-secundario: #C8C3B5;
+
+  /* Cores da identidade visual */
+  --verde: #84A957;
+  --verde-hover: #A0C66B;
+
+  --laranja: #E47745;
+  --laranja-hover: #F08A58;
+
+  --azul: #86A6D7;
+
+  /* Bordas e sombras */
+  --borda: #343A2F;
+  --sombra: rgba(0, 0, 0, 0.35);
+
+  /* Componentes do sistema */
+  --card-fundo: #242B20;
+  --input-fundo: #20271C;
+  --tabela-cabecalho: #2B3426;
+  --linha-hover: #303B2A;
+
+  /* Navegação */
+  --sidebar-fundo: #171E13;
+  --sidebar-texto: #F7F1DF;
+  --sidebar-hover: #303B2A;
+  --sidebar-ativo: #E47745;
+
+  /* Estados */
+  --sucesso: #69B88C;
+  --erro: #F08080;
+  --aviso: #E6B65A;
+  --informacao: #86A6D7;
+}

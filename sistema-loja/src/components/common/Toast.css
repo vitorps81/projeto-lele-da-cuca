@@ -1,0 +1,212 @@
+/* 01. Estrutura da notificação */
+
+.toast {
+  --toast-cor: #198754;
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 9999;
+  width: 380px;
+  max-width: calc(100vw - 48px);
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--toast-cor);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  box-sizing: border-box;
+  animation: toastEntrada 0.3s ease-out forwards;
+}
+
+/* 02. Tipos de notificação */
+
+.toast-sucesso {
+  --toast-cor: #198754;
+}
+
+.toast-erro {
+  --toast-cor: #dc3545;
+}
+
+.toast-aviso {
+  --toast-cor: #d9a332;
+}
+
+.toast-informacao {
+  --toast-cor: #2563eb;
+}
+
+/* 03. Conteúdo */
+
+.toast-conteudo {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 16px;
+}
+
+.toast-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  background: var(--toast-cor);
+  color: #ffffff;
+  border-radius: 10px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.toast-aviso .toast-icone {
+  color: #251b05;
+}
+
+/* 04. Informações */
+
+.toast-informacoes {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+}
+
+.toast-titulo {
+  color: var(--cor-texto);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.toast-mensagem {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* 05. Botão de fechamento */
+
+.toast-fechar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  color: var(--cor-texto-secundario);
+  border: none;
+  border-radius: 6px;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.toast-fechar:hover {
+  background: color-mix(
+    in srgb,
+    var(--toast-cor) 12%,
+    var(--cor-superficie)
+  );
+  color: var(--toast-cor);
+}
+
+.toast-fechar:focus-visible {
+  outline: 2px solid var(--toast-cor);
+  outline-offset: 2px;
+}
+
+/* 06. Barra de progresso */
+
+.toast-progresso {
+  width: 100%;
+  height: 4px;
+  background: color-mix(
+    in srgb,
+    var(--toast-cor) 15%,
+    var(--cor-superficie)
+  );
+  overflow: hidden;
+}
+
+.toast-progresso-barra {
+  width: 100%;
+  height: 100%;
+  background: var(--toast-cor);
+  transform-origin: left center;
+  animation-name: toastProgresso;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* 07. Animações */
+
+.toast-saindo {
+  pointer-events: none;
+  animation: toastSaida 0.3s ease-in forwards;
+}
+
+@keyframes toastEntrada {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastSaida {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+
+@keyframes toastProgresso {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* 08. Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+
+  .toast-saindo {
+    animation: none;
+    opacity: 0;
+  }
+
+  .toast-progresso-barra {
+    animation-name: none;
+  }
+
+  .toast-fechar {
+    transition: none;
+  }
+}

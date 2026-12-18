@@ -1,0 +1,64 @@
+/* 01. Estrutura geral */
+
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* 02. Container principal */
+
+.main-container {
+  display: flex;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 03. Área de conteúdo */
+
+.main-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 36px;
+  overflow-y: auto;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  background: var(--cor-fundo);
+}
+
+/* 04. Tipografia */
+
+.main-content h1 {
+  margin: 0 0 15px;
+  color: var(--verde);
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.main-content p {
+  margin: 0 0 12px;
+  color: var(--cor-texto-secundario);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* 05. Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+  .main-layout {
+    transition: none;
+  }
+}

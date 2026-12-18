@@ -1,0 +1,1168 @@
+/* ==========================================================
+   01. PÁGINA E EFEITOS DE FUNDO
+========================================================== */
+
+.login-page {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 100%;
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 35px 24px;
+
+  overflow: hidden;
+  overflow: clip;
+
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+/* Luzes decorativas */
+
+.login-glow {
+  position: absolute;
+  z-index: -1;
+
+  width: 450px;
+  height: 450px;
+
+  border-radius: 50%;
+  pointer-events: none;
+
+  filter: blur(85px);
+  opacity: 0.3;
+
+  animation: loginFloat 9s ease-in-out infinite alternate;
+}
+
+.login-glow-verde {
+  top: -130px;
+  left: -120px;
+
+  background: var(--verde);
+}
+
+.login-glow-laranja {
+  right: -120px;
+  bottom: -140px;
+
+  background: var(--laranja);
+
+  animation-delay: -4s;
+}
+
+@keyframes loginFloat {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+
+  to {
+    transform: translate(35px, -25px) scale(1.12);
+  }
+}
+
+
+/* ==========================================================
+   02. BOTÃO DE ALTERNÂNCIA DE TEMA
+========================================================== */
+
+.login-theme-toggle {
+  position: absolute;
+
+  top: 24px;
+  right: 30px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+
+  font-size: 22px;
+  cursor: pointer;
+
+  box-shadow: 0 4px 15px var(--sombra);
+
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.login-theme-toggle:hover {
+  transform: rotate(20deg) scale(1.08);
+
+  box-shadow: 0 6px 20px var(--sombra);
+}
+
+
+/* ==========================================================
+   03. CARD HORIZONTAL
+========================================================== */
+
+.login-card {
+  position: relative;
+  isolation: isolate;
+  z-index: 1;
+
+  display: flex;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 920px;
+
+  height: 560px;
+  min-height: 560px;
+
+  padding: 0;
+  overflow: hidden;
+
+  background: var(--cor-superficie);
+
+  border: 1px solid var(--borda);
+  border-radius: 22px;
+
+  box-shadow:
+    0 20px 60px var(--sombra),
+    0 0 35px rgba(201, 91, 46, 0.08);
+
+  animation: loginEntrance 0.8s ease both;
+
+  transition:
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+
+/* ==========================================================
+   BORDA LUMINOSA ANIMADA
+========================================================== */
+
+@property --login-border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.login-card::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+
+  box-sizing: border-box;
+
+  padding: 3px;
+  border-radius: inherit;
+
+  background: conic-gradient(
+    from var(--login-border-angle),
+    transparent 0deg,
+    transparent 240deg,
+    var(--verde) 285deg,
+    var(--laranja) 325deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+
+  animation: loginBorderTrace 5s linear infinite;
+}
+
+@keyframes loginEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loginBorderTrace {
+  from {
+    --login-border-angle: 0deg;
+  }
+
+  to {
+    --login-border-angle: 360deg;
+  }
+}
+
+
+/* ==========================================================
+   04. ÁREA DOS FORMULÁRIOS
+========================================================== */
+
+.login-form-area {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  flex: 0 0 50%;
+  width: 50%;
+  min-width: 0;
+
+  height: 100%;
+  align-self: stretch;
+
+  padding: 24px 38px;
+
+  overflow: hidden;
+
+  background: var(--cor-superficie);
+
+  transition:
+    transform 0.75s cubic-bezier(0.65, 0, 0.35, 1),
+    background-color 0.4s ease;
+}
+
+/* Move o formulário para a direita */
+
+.login-card.cadastro-ativo .login-form-area {
+  transform: translateX(100%);
+}
+
+
+/* ==========================================================
+   05. CAMADAS DOS FORMULÁRIOS
+========================================================== */
+
+.login-form-layer {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  box-sizing: border-box;
+
+  width: calc(100% - 76px);
+  max-width: 350px;
+
+  max-height: calc(100% - 36px);
+
+  margin: 0;
+  padding: 6px 8px;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--borda) transparent;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transform: translate(
+    -50%,
+    calc(-50% + 12px)
+  );
+
+  pointer-events: none;
+
+  animation: none;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s;
+}
+
+/* Rolagem discreta */
+
+.login-form-layer::-webkit-scrollbar {
+  width: 5px;
+}
+
+.login-form-layer::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.login-form-layer::-webkit-scrollbar-thumb {
+  background: var(--borda);
+  border-radius: 10px;
+}
+
+/* Formulário ativo */
+
+.login-form-layer.formulario-ativo {
+  z-index: 1;
+
+  opacity: 1;
+  visibility: visible;
+
+  transform: translate(-50%, -50%);
+
+  pointer-events: auto;
+
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease,
+    visibility 0s;
+}
+
+/* Saída durante a transição */
+
+.login-form-area.formulario-em-transicao
+.login-form-layer.formulario-ativo {
+  opacity: 0;
+
+  transform: translate(
+    -50%,
+    calc(-50% + 8px)
+  );
+
+  pointer-events: none;
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Formulários inativos */
+
+.login-form-layer:not(.formulario-ativo) {
+  z-index: 0;
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+}
+
+.login-form-content {
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: 350px;
+}
+
+
+/* ==========================================================
+   06. TÍTULOS E DESCRIÇÕES
+========================================================== */
+
+.login-form-content h2 {
+  margin: 0 0 8px;
+
+  color: var(--verde);
+
+  font-size: 27px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.login-form-content > p {
+  margin: 0 0 20px;
+
+  color: var(--cor-texto-secundario);
+
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Cadastro mais compacto */
+
+.login-form-content-cadastro h2 {
+  font-size: 25px;
+}
+
+.login-form-content-cadastro > p {
+  margin-bottom: 12px;
+}
+
+
+/* ==========================================================
+   07. CAMPOS DOS FORMULÁRIOS
+========================================================== */
+
+.login-field {
+  margin-bottom: 15px;
+}
+
+.login-form-content-cadastro .login-field {
+  margin-bottom: 10px;
+}
+
+.login-field label {
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: var(--cor-texto);
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-form-content-cadastro .login-field label {
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.login-field input {
+  box-sizing: border-box;
+
+  width: 100%;
+  height: 44px;
+
+  padding: 0 14px;
+
+  background: var(--input-fundo);
+  color: var(--cor-texto);
+
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+
+  outline: none;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.login-form-content-cadastro .login-field input {
+  height: 40px;
+}
+
+.login-field input::placeholder {
+  color: var(--cor-texto-secundario);
+  opacity: 0.75;
+}
+
+.login-field input:hover {
+  border-color: var(--verde);
+}
+
+.login-field input:focus {
+  border-color: var(--laranja);
+
+  box-shadow:
+    0 0 0 3px color-mix(
+      in srgb,
+      var(--laranja) 20%,
+      transparent
+    ),
+    0 0 18px color-mix(
+      in srgb,
+      var(--verde) 18%,
+      transparent
+    );
+
+  transform: translateY(-1px);
+}
+
+
+/* ==========================================================
+   08. MOSTRAR E OCULTAR SENHA
+========================================================== */
+
+.login-password {
+  position: relative;
+}
+
+.login-password input {
+  padding-right: 85px;
+}
+
+.login-password button {
+  position: absolute;
+
+  top: 50%;
+  right: 12px;
+
+  transform: translateY(-50%);
+
+  padding: 5px;
+
+  background: transparent;
+  border: none;
+
+  color: var(--verde);
+
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: color 0.3s ease;
+}
+
+.login-password button:hover {
+  color: var(--laranja);
+}
+
+
+/* ==========================================================
+   09. BOTÕES PRINCIPAIS
+========================================================== */
+
+.login-submit,
+.login-back {
+  position: relative;
+  isolation: isolate;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 10px 16px;
+
+  overflow: hidden;
+
+  border: none;
+  border-radius: 10px;
+
+  background: var(--verde);
+  color: var(--cor-fundo);
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.login-submit {
+  margin-top: 6px;
+}
+
+/* Brilho dos botões */
+
+.login-submit::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 80%
+  );
+
+  transform: translateX(-150%);
+
+  transition: transform 0.65s ease;
+}
+
+.login-submit:not(:disabled):hover::before {
+  transform: translateX(150%);
+}
+
+.login-submit:not(:disabled):hover,
+.login-back:not(:disabled):hover {
+  background: var(--verde-hover);
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 25px color-mix(
+    in srgb,
+    var(--verde) 30%,
+    transparent
+  );
+}
+
+.login-submit:disabled,
+.login-back:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================================
+   10. ESQUECEU A SENHA
+========================================================== */
+
+.login-forgot {
+  display: block;
+
+  margin: 16px auto 0;
+  padding: 4px;
+
+  background: transparent;
+  border: none;
+
+  color: var(--laranja);
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.login-forgot:hover {
+  color: var(--laranja-hover);
+  text-decoration: underline;
+}
+
+
+/* ==========================================================
+   11. MENSAGENS DOS FORMULÁRIOS
+========================================================== */
+
+.cadastro-mensagem {
+  margin: 8px 0 10px;
+  padding: 9px 11px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+/* Erro */
+
+.cadastro-erro {
+  background: color-mix(
+    in srgb,
+    #dc3545 12%,
+    var(--cor-superficie)
+  );
+
+  color: var(--cor-texto);
+
+  border: 1px solid #dc3545;
+}
+
+/* Validação informativa */
+
+.cadastro-sucesso {
+  background: color-mix(
+    in srgb,
+    var(--verde) 12%,
+    var(--cor-superficie)
+  );
+
+  color: var(--cor-texto);
+
+  border: 1px solid var(--verde);
+}
+
+
+/* ==========================================================
+   12. RECUPERAÇÃO DE ACESSO
+========================================================== */
+
+.login-form-content-recuperacao > p {
+  margin-bottom: 14px;
+}
+
+.recuperacao-aviso {
+  margin: 10px 0 0;
+
+  color: var(--cor-texto-secundario);
+
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+
+/* ==========================================================
+   13. NAVEGAÇÃO DE DEMONSTRAÇÃO
+========================================================== */
+
+.recuperacao-demo {
+  display: flex;
+  justify-content: center;
+
+  margin-bottom: 12px;
+}
+
+.recuperacao-demo-button {
+  padding: 7px 12px;
+
+  background: transparent;
+  color: var(--laranja);
+
+  border: 1px solid var(--laranja);
+  border-radius: 20px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.recuperacao-demo-button:hover {
+  background: var(--laranja);
+  color: #ffffff;
+}
+
+/* Mantém formulários ocultos invisíveis */
+
+.login-form-content form[hidden] {
+  display: none;
+}
+
+
+/* ==========================================================
+   14. VERIFICAÇÃO DE IDENTIDADE
+========================================================== */
+
+.recuperacao-verificacao {
+  width: 100%;
+
+  margin-top: 10px;
+  padding-top: 12px;
+
+  border-top: 1px solid var(--borda);
+}
+
+.recuperacao-verificacao h3 {
+  margin: 0 0 8px;
+
+  color: var(--verde);
+
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.recuperacao-verificacao > p {
+  margin: 0 0 12px;
+
+  color: var(--cor-texto-secundario);
+
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.recuperacao-verificacao .login-field {
+  margin-bottom: 12px;
+}
+
+.recuperacao-verificacao .login-field input {
+  text-align: center;
+
+  letter-spacing: 5px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.recuperacao-verificacao .recuperacao-aviso {
+  margin-top: 10px;
+  margin-bottom: 12px;
+
+  font-size: 11px;
+}
+
+.recuperacao-verificacao .recuperacao-demo {
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+
+/* ==========================================================
+   15. REDEFINIÇÃO DO PIN
+========================================================== */
+
+.recuperacao-redefinicao {
+  width: 100%;
+
+  margin-top: 10px;
+  padding-top: 12px;
+
+  border-top: 1px solid var(--borda);
+}
+
+.recuperacao-redefinicao h3 {
+  margin: 0 0 8px;
+
+  color: var(--verde);
+
+  font-size: 19px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.recuperacao-redefinicao > p {
+  margin: 0 0 12px;
+
+  color: var(--cor-texto-secundario);
+
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.recuperacao-redefinicao .login-field {
+  margin-bottom: 12px;
+}
+
+.recuperacao-redefinicao .recuperacao-aviso {
+  margin-top: 10px;
+  margin-bottom: 0;
+
+  font-size: 11px;
+}
+
+
+/* ==========================================================
+   16. PAINEL COLORIDO DESLIZANTE
+========================================================== */
+
+.login-slider-panel {
+  position: absolute;
+
+  top: 0;
+  right: 0;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  width: 50%;
+  height: 100%;
+
+  padding: 36px;
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #264d0b 0%,
+    #3f681c 55%,
+    #c95b2e 100%
+  );
+
+  color: #fff8e7;
+
+  transform: translateX(0);
+
+  transition:
+    transform 0.75s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Elemento decorativo */
+
+.login-slider-panel::after {
+  content: "";
+
+  position: absolute;
+
+  right: -100px;
+  bottom: -140px;
+
+  width: 320px;
+  height: 320px;
+
+  border: 1px solid rgba(255, 248, 231, 0.15);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+/* Painel desliza para a esquerda */
+
+.login-card.cadastro-ativo .login-slider-panel {
+  transform: translateX(-100%);
+}
+
+/* Conteúdo do painel */
+
+.login-slider-content {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 350px;
+
+  text-align: center;
+}
+
+.login-slider-content h1 {
+  margin: 0 0 5px;
+
+  color: #fff8e7;
+
+  font-size: 29px;
+  font-weight: 800;
+}
+
+.login-slider-content > p {
+  margin: 0;
+
+  color: rgba(255, 248, 231, 0.85);
+
+  font-size: 14px;
+}
+
+
+/* ==========================================================
+   17. MENSAGENS DO PAINEL
+========================================================== */
+
+.login-slider-message {
+  margin-top: 24px;
+}
+
+.login-slider-message h2 {
+  margin: 0 0 10px;
+
+  color: #fff8e7;
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.login-slider-message p {
+  margin: 0;
+
+  color: rgba(255, 248, 231, 0.9);
+
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.login-slider-message-text {
+  opacity: 1;
+
+  transform: translateY(0);
+
+  animation: none;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+/* Saída suave das mensagens */
+
+.mensagem-em-transicao .login-slider-message-text {
+  opacity: 0;
+
+  transform: translateY(8px);
+
+  pointer-events: none;
+}
+
+
+/* ==========================================================
+   18. BOTÃO DO PAINEL
+========================================================== */
+
+.login-slider-button {
+  min-width: 165px;
+  min-height: 44px;
+
+  margin-top: 22px;
+  padding: 10px 24px;
+
+  background: transparent;
+  color: #fff8e7;
+
+  border: 2px solid #fff8e7;
+  border-radius: 25px;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.login-slider-button:not(:disabled):hover {
+  background: #fff8e7;
+  color: #264d0b;
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.login-slider-button:disabled {
+  cursor: wait;
+  pointer-events: none;
+}
+
+
+/* ==========================================================
+   19. LOGO OFICIAL
+========================================================== */
+
+.login-logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 12px;
+}
+
+.login-logo {
+  width: 115px;
+  height: 115px;
+
+  object-fit: contain;
+  border-radius: 50%;
+
+  filter: drop-shadow(
+    0 5px 15px rgba(0, 0, 0, 0.18)
+  );
+
+  animation: loginLogoEntrance 0.8s ease both;
+
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease;
+}
+
+.login-logo:hover {
+  transform: scale(1.08) rotate(3deg);
+
+  filter: drop-shadow(
+    0 8px 22px rgba(255, 248, 231, 0.35)
+  );
+}
+
+@keyframes loginLogoEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(-15px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+/* ==========================================================
+   20. TEMA ESCURO
+========================================================== */
+
+[data-theme="dark"] .login-glow {
+  opacity: 0.23;
+  filter: blur(100px);
+}
+
+[data-theme="dark"] .login-card {
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    0 0 45px rgba(132, 169, 87, 0.08);
+}
+
+[data-theme="dark"] .login-field input:focus {
+  box-shadow:
+    0 0 0 3px rgba(228, 119, 69, 0.2),
+    0 0 22px rgba(132, 169, 87, 0.18);
+}
+
+
+/* ==========================================================
+   21. ACESSIBILIDADE
+========================================================== */
+
+.login-theme-toggle:focus-visible,
+.login-slider-button:focus-visible,
+.login-password button:focus-visible,
+.login-forgot:focus-visible,
+.login-submit:focus-visible,
+.login-back:focus-visible,
+.recuperacao-demo-button:focus-visible {
+  outline: 3px solid var(--laranja);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================
+   22. PREFERÊNCIA POR MOVIMENTO REDUZIDO
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .login-glow,
+  .login-card,
+  .login-card::before,
+  .login-logo {
+    animation: none;
+  }
+
+  .login-theme-toggle,
+  .login-submit,
+  .login-submit::before,
+  .login-back,
+  .login-field input,
+  .login-password button,
+  .login-slider-button,
+  .recuperacao-demo-button {
+    transition: none;
+  }
+
+  .login-form-layer,
+  .login-slider-message-text {
+    transition-duration: 0.01ms;
+  }
+}

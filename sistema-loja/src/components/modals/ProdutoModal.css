@@ -1,0 +1,568 @@
+/* ==========================================================
+   01. FUNDO DO MODAL
+========================================================== */
+
+.produto-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+/* ==========================================================
+   02. ESTRUTURA PRINCIPAL
+========================================================== */
+
+.produto-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  padding: 28px;
+
+  border: 1px solid var(--borda);
+  border-radius: var(--radius-lg);
+
+  background: var(--card-fundo);
+  color: var(--cor-texto);
+
+  box-shadow: 0 20px 60px var(--sombra);
+
+  animation: produtoModalEntrada 0.25s ease-out;
+}
+
+/* ==========================================================
+   03. CABEÇALHO
+========================================================== */
+
+.produto-modal-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  margin-bottom: 24px;
+}
+
+.produto-modal-cabecalho h2 {
+  margin: 0;
+
+  color: var(--cor-texto);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.produto-modal-cabecalho button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 1px solid var(--borda);
+  border-radius: var(--radius-sm);
+
+  background: transparent;
+  color: var(--cor-texto);
+
+  font-size: 24px;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.produto-modal-cabecalho button:hover {
+  background: var(--linha-hover);
+  color: var(--laranja);
+  border-color: var(--laranja);
+}
+
+.produto-modal-cabecalho button:focus-visible {
+  outline: 2px solid var(--laranja);
+  outline-offset: 2px;
+}
+
+.produto-modal-cabecalho button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ==========================================================
+   04. CAMPOS DO FORMULÁRIO
+========================================================== */
+
+.produto-modal-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-bottom: 18px;
+}
+
+.produto-modal-campo label {
+  color: var(--cor-texto);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.produto-modal-campo input,
+.produto-modal-campo select,
+.produto-modal-campo textarea {
+  width: 100%;
+  padding: 12px 14px;
+
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+
+  background: var(--input-fundo);
+  color: var(--cor-texto);
+
+  font: inherit;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.produto-modal-campo input::placeholder,
+.produto-modal-campo textarea::placeholder {
+  color: var(--cor-texto-secundario);
+  opacity: 0.8;
+}
+
+.produto-modal-campo textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.produto-modal-campo input:hover,
+.produto-modal-campo select:hover,
+.produto-modal-campo textarea:hover {
+  border-color: var(--laranja);
+}
+
+.produto-modal-campo input:focus,
+.produto-modal-campo select:focus,
+.produto-modal-campo textarea:focus {
+  border-color: var(--laranja);
+  box-shadow: 0 0 0 3px var(--sombra);
+}
+
+.produto-modal-campo select option {
+  background: var(--input-fundo);
+  color: var(--cor-texto);
+}
+
+/* ==========================================================
+   05. IMAGEM DO PRODUTO
+========================================================== */
+
+.produto-modal-imagem {
+  margin-bottom: 24px;
+  padding: 18px;
+
+  border: 1px solid var(--borda);
+  border-radius: var(--radius);
+
+  background: var(--cor-superficie);
+}
+
+/* ----------------------------------------------------------
+   05.1. CABEÇALHO
+---------------------------------------------------------- */
+
+.produto-modal-imagem-cabecalho {
+  margin-bottom: 18px;
+}
+
+.produto-modal-imagem-cabecalho h3 {
+  margin: 0 0 6px;
+
+  color: var(--cor-texto);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.produto-modal-imagem-cabecalho p {
+  margin: 0;
+
+  color: var(--cor-texto-secundario);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------
+   05.2. ESTRUTURA DA IMAGEM
+---------------------------------------------------------- */
+
+.produto-modal-imagem-conteudo {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+}
+
+/* ----------------------------------------------------------
+   05.3. CAIXA DA IMAGEM
+---------------------------------------------------------- */
+
+.produto-modal-imagem-caixa {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+  width: 156px;
+  height: 156px;
+  padding: 10px;
+
+  border: 2px dashed var(--borda);
+  border-radius: var(--radius);
+
+  background: var(--card-fundo);
+  color: var(--cor-texto-secundario);
+
+  cursor: pointer;
+  overflow: hidden;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.produto-modal-imagem-caixa:hover {
+  border-color: var(--laranja);
+  background: var(--linha-hover);
+}
+
+.produto-modal-imagem-caixa:focus-visible {
+  outline: 2px solid var(--laranja);
+  outline-offset: 3px;
+}
+
+.produto-modal-imagem-caixa.tem-imagem {
+  padding: 0;
+  border-style: solid;
+  border-color: var(--laranja);
+}
+
+.produto-modal-imagem-caixa img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+/* ----------------------------------------------------------
+   05.4. ESTADO SEM IMAGEM
+---------------------------------------------------------- */
+
+.produto-modal-imagem-vazia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+
+  text-align: center;
+}
+
+.produto-modal-imagem-vazia svg {
+  color: var(--cor-texto-secundario);
+}
+
+.produto-modal-imagem-vazia span {
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------
+   05.5. INFORMAÇÕES E BOTÕES
+---------------------------------------------------------- */
+
+.produto-modal-imagem-detalhes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+.produto-modal-imagem-requisitos {
+  margin: 0;
+
+  color: var(--cor-texto-secundario);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.produto-modal-imagem-arquivo {
+  margin: 0;
+
+  color: var(--cor-texto);
+  font-size: 12px;
+  font-weight: 600;
+
+  overflow-wrap: anywhere;
+}
+
+.produto-modal-imagem-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.produto-modal-imagem-acoes button {
+  padding: 10px 12px;
+
+  border: 1px solid var(--borda);
+  border-radius: var(--radius-sm);
+
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* ----------------------------------------------------------
+   05.6. BOTÃO ENVIAR
+---------------------------------------------------------- */
+
+.produto-modal-imagem-acoes .produto-modal-imagem-enviar {
+  background: var(--laranja);
+  border-color: var(--laranja);
+  color: #ffffff;
+}
+
+.produto-modal-imagem-acoes .produto-modal-imagem-enviar:hover:not(:disabled) {
+  background: var(--laranja-hover);
+  border-color: var(--laranja-hover);
+}
+
+/* ----------------------------------------------------------
+   05.7. BOTÃO REMOVER
+---------------------------------------------------------- */
+
+.produto-modal-imagem-remover {
+  background: var(--input-fundo);
+  color: var(--erro);
+}
+
+.produto-modal-imagem-remover:hover:not(:disabled) {
+  background: var(--linha-hover);
+  border-color: var(--erro);
+}
+
+.produto-modal-imagem-acoes button:disabled,
+.produto-modal-imagem-caixa:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.produto-modal-imagem-acoes button:focus-visible {
+  outline: 2px solid var(--laranja);
+  outline-offset: 2px;
+}
+
+/* ----------------------------------------------------------
+   05.8. INPUT DE ARQUIVO OCULTO
+---------------------------------------------------------- */
+
+.produto-modal-imagem-input {
+  display: none;
+}
+
+/* ==========================================================
+   06. DISPONIBILIDADE
+========================================================== */
+
+.produto-modal-disponibilidade {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  margin: 8px 0 24px;
+
+  color: var(--cor-texto);
+
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.produto-modal-disponibilidade input {
+  width: 18px;
+  height: 18px;
+
+  accent-color: var(--laranja);
+  cursor: pointer;
+}
+
+.produto-modal-disponibilidade input:focus-visible {
+  outline: 2px solid var(--laranja);
+  outline-offset: 3px;
+}
+
+/* ==========================================================
+   07. BOTÕES DE AÇÃO
+========================================================== */
+
+.produto-modal-acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid var(--borda);
+}
+
+.produto-modal-acoes button {
+  padding: 11px 18px;
+
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.produto-modal-acoes button:first-child {
+  border: 1px solid var(--borda);
+
+  background: transparent;
+  color: var(--cor-texto);
+}
+
+.produto-modal-acoes button:first-child:hover {
+  background: var(--linha-hover);
+  border-color: var(--laranja);
+}
+
+.produto-modal-acoes button:last-child {
+  border: 1px solid var(--laranja);
+
+  background: var(--laranja);
+  color: #ffffff;
+}
+
+.produto-modal-acoes button:last-child:hover {
+  background: var(--laranja-hover);
+  border-color: var(--laranja-hover);
+}
+
+.produto-modal-acoes button:hover {
+  transform: translateY(-1px);
+}
+
+.produto-modal-acoes button:active {
+  transform: translateY(0);
+}
+
+.produto-modal-acoes button:focus-visible {
+  outline: 2px solid var(--laranja);
+  outline-offset: 3px;
+}
+
+.produto-modal-acoes button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ==========================================================
+   08. MENSAGENS DE VALIDAÇÃO
+========================================================== */
+
+.produto-modal-erro {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+
+  border: 1px solid var(--erro);
+  border-radius: var(--radius-sm);
+
+  background: color-mix(
+    in srgb,
+    var(--erro) 10%,
+    var(--card-fundo)
+  );
+
+  color: var(--erro);
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ==========================================================
+   09. ANIMAÇÃO DE ENTRADA
+========================================================== */
+
+@keyframes produtoModalEntrada {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================================
+   10. ACESSIBILIDADE
+========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .produto-modal {
+    animation: none;
+  }
+
+  .produto-modal button,
+  .produto-modal input,
+  .produto-modal select,
+  .produto-modal textarea {
+    transition: none;
+  }
+
+  .produto-modal-acoes button:hover,
+  .produto-modal-acoes button:active {
+    transform: none;
+  }
+}

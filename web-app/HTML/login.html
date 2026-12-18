@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title data-i18n="contaTituloAba">Minha Conta | Lelé da Cuca</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../CSS/style.css" />
+    <link rel="stylesheet" href="../CSS/pedido.css" />
+  </head>
+  <body>
+    <!-- =========================================
+     HEADER - LELÉ DA CUCA
+    ========================================= -->
+    <header class="cabecalho">
+      <!-- LOGO -->
+      <a href="../index.html" class="logo">
+        <img src="../IMG/Logo_Lele.png" alt="Logo Lelé da Cuca" />
+      </a>
+
+      <!-- NAVEGAÇÃO -->
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="../index.html" data-i18n="inicio"> Início </a>
+
+        <a href="./cardapio.html" data-i18n="cardapio"> Cardápio </a>
+
+        <a
+          href="./pedido.html"
+          data-i18n="pedidos"
+        >
+          Pedidos
+        </a>
+
+        <a href="./sobre.html" data-i18n="sobre"> Sobre </a>
+
+        <a href="./contato.html" data-i18n="contato"> Contato </a>
+      </nav>
+
+      <!-- AÇÕES -->
+      <div class="acoes-header">
+        <!-- IDIOMAS -->
+        <div class="dropdown">
+          <button
+            class="btn-idioma dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+            aria-expanded="false"
+            aria-label="Selecionar idioma"
+            data-i18n-aria-label="selecionarIdioma"
+          >
+            <i class="bi bi-globe2"></i>
+            <span id="idiomaAtual">Português</span>
+          </button>
+
+          <ul class="dropdown-menu">
+            <li>
+              <button
+                class="dropdown-item idioma"
+                data-idioma="pt"
+                type="button"
+              >
+                🇧🇷 Português
+              </button>
+            </li>
+
+            <li>
+              <button
+                class="dropdown-item idioma"
+                data-idioma="en"
+                type="button"
+              >
+                🇺🇸 English
+              </button>
+            </li>
+
+            <li>
+              <button
+                class="dropdown-item idioma"
+                data-idioma="es"
+                type="button"
+              >
+                🇪🇸 Español
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- MODO CLARO / ESCURO -->
+        <button
+          id="botaoTema"
+          class="botao-tema"
+          type="button"
+          aria-label="Alterar tema"
+          data-i18n-aria-label="alterarTema"
+        >
+          <span class="icone-sol">
+            <i class="bi bi-sun-fill"></i>
+          </span>
+
+          <span class="circulo-tema"></span>
+
+          <span class="icone-lua">
+            <i class="bi bi-moon-fill"></i>
+          </span>
+        </button>
+
+        <!-- PERFIL -->
+        <a href="./login.html" class="perfil" aria-label="Entrar na conta">
+          <i class="bi bi-person-circle"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- =========================================
+         CONTEÚDO PRINCIPAL
+    ========================================= -->
+    <main class="pagina-pedido">
+      <section class="pedido-apresentacao">
+        <p class="pedido-etiqueta">Lelé da Cuca</p>
+        <h1 data-i18n="contaTitulo">Minha Conta</h1>
+        <p data-i18n="contaDescricao">
+          Entre para pedir mais rápido e ver seus pedidos. Pedir sem conta continua permitido.
+        </p>
+      </section>
+
+      <div id="contaMensagem" class="pedido-situacao-loja" role="status" hidden></div>
+
+      <div class="conta-layout">
+        <!-- ENTRAR -->
+        <section class="pedido-secao" id="painelEntrar" aria-labelledby="tituloEntrar">
+          <div class="pedido-secao-titulo">
+            <i class="bi bi-box-arrow-in-right"></i>
+            <h2 id="tituloEntrar" data-i18n="contaEntrar">Entrar</h2>
+          </div>
+          <form id="formEntrar" class="pedido-campos" novalidate>
+            <div class="pedido-campo">
+              <label for="loginEmail" data-i18n="contaEmail">E-mail</label>
+              <input type="email" id="loginEmail" autocomplete="email" maxlength="150" required />
+            </div>
+            <div class="pedido-campo">
+              <label for="loginSenha" data-i18n="contaSenha">Senha</label>
+              <input type="password" id="loginSenha" autocomplete="current-password" maxlength="72" required />
+            </div>
+            <button type="submit" class="pedido-confirmacao-botao" data-i18n="contaEntrar">Entrar</button>
+          </form>
+          <button type="button" class="conta-link" id="abrirRecuperacao" data-i18n="contaEsqueci">Esqueci minha senha</button>
+        </section>
+
+        <!-- CADASTRO -->
+        <section class="pedido-secao" id="painelCadastro" aria-labelledby="tituloCadastro">
+          <div class="pedido-secao-titulo">
+            <i class="bi bi-person-plus"></i>
+            <h2 id="tituloCadastro" data-i18n="contaCriar">Criar conta</h2>
+          </div>
+          <form id="formCadastro" class="pedido-campos" novalidate>
+            <div class="pedido-campo">
+              <label for="cadastroNome" data-i18n="pedidoPaginaNome">Nome completo</label>
+              <input type="text" id="cadastroNome" autocomplete="name" maxlength="150" required />
+            </div>
+            <div class="pedido-campo">
+              <label for="cadastroEmail" data-i18n="contaEmail">E-mail</label>
+              <input type="email" id="cadastroEmail" autocomplete="email" maxlength="150" required />
+            </div>
+            <div class="pedido-campo">
+              <label for="cadastroTelefone" data-i18n="pedidoPaginaTelefone">Telefone / WhatsApp</label>
+              <input type="tel" id="cadastroTelefone" autocomplete="tel" maxlength="20" />
+            </div>
+            <div class="pedido-campo">
+              <label for="cadastroSenha" data-i18n="contaSenhaNova">Senha (mínimo 8 caracteres)</label>
+              <input type="password" id="cadastroSenha" autocomplete="new-password" minlength="8" maxlength="72" required />
+            </div>
+            <button type="submit" class="pedido-confirmacao-botao" data-i18n="contaCriar">Criar conta</button>
+          </form>
+        </section>
+
+        <!-- VERIFICAÇÃO / RECUPERAÇÃO (código de 6 dígitos enviado por e-mail) -->
+        <section class="pedido-secao" id="painelCodigo" aria-labelledby="tituloCodigo" hidden>
+          <div class="pedido-secao-titulo">
+            <i class="bi bi-shield-check"></i>
+            <h2 id="tituloCodigo" data-i18n="contaCodigoTitulo">Confirme o código</h2>
+          </div>
+          <form id="formCodigo" class="pedido-campos" novalidate>
+            <div class="pedido-campo">
+              <label for="codigoEmail" data-i18n="contaEmail">E-mail</label>
+              <input type="email" id="codigoEmail" autocomplete="email" maxlength="150" required />
+            </div>
+            <div class="pedido-campo">
+              <label for="codigoValor" data-i18n="contaCodigo">Código de 6 dígitos</label>
+              <input type="text" id="codigoValor" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="\d{6}" required />
+            </div>
+            <div class="pedido-campo" id="campoNovaSenha" hidden>
+              <label for="codigoNovaSenha" data-i18n="contaSenhaNova">Nova senha (mínimo 8 caracteres)</label>
+              <input type="password" id="codigoNovaSenha" autocomplete="new-password" minlength="8" maxlength="72" />
+            </div>
+            <button type="submit" class="pedido-confirmacao-botao" data-i18n="contaConfirmar">Confirmar</button>
+          </form>
+          <button type="button" class="conta-link" id="reenviarCodigo" data-i18n="contaReenviar">Reenviar código</button>
+        </section>
+
+        <!-- CONTA LOGADA -->
+        <section class="pedido-secao" id="painelConta" aria-labelledby="tituloConta" hidden>
+          <div class="pedido-secao-titulo">
+            <i class="bi bi-person-circle"></i>
+            <h2 id="tituloConta"><span data-i18n="contaOla">Olá,</span> <span id="contaNome"></span></h2>
+          </div>
+          <form id="formPerfil" class="pedido-campos" novalidate>
+            <div class="pedido-campo">
+              <label for="perfilNome" data-i18n="pedidoPaginaNome">Nome completo</label>
+              <input type="text" id="perfilNome" autocomplete="name" maxlength="150" required />
+            </div>
+            <div class="pedido-campo">
+              <label for="perfilTelefone" data-i18n="pedidoPaginaTelefone">Telefone / WhatsApp</label>
+              <input type="tel" id="perfilTelefone" autocomplete="tel" maxlength="20" />
+            </div>
+            <button type="submit" class="pedido-confirmacao-botao" data-i18n="contaSalvar">Salvar dados</button>
+          </form>
+
+          <h3 class="conta-subtitulo" data-i18n="contaUltimosPedidos">Últimos pedidos</h3>
+          <div id="contaPedidos" class="acompanhamento-lista"></div>
+
+          <div class="conta-acoes">
+            <a href="./cardapio.html" class="pedido-voltar-cardapio">
+              <i class="bi bi-arrow-left"></i>
+              <span data-i18n="pedidoPaginaVoltarCardapio">Voltar ao Cardápio</span>
+            </a>
+            <button type="button" class="conta-link" id="sairConta" data-i18n="contaSair">Sair</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- =========================================
+     FOOTER - LELÉ DA CUCA
+    ========================================= -->
+    <footer class="footer">
+      <!-- DECORAÇÕES -->
+      <div class="footer-decoracao" aria-hidden="true">
+        <span class="footer-forma footer-forma-1"></span>
+        <span class="footer-forma footer-forma-2"></span>
+      </div>
+
+      <div class="footer-container">
+        <!-- IDENTIDADE -->
+        <div class="footer-identidade">
+          <a
+            href="#"
+            class="footer-logo"
+            id="footerLogoTopo"
+            aria-label="Voltar ao início"
+          >
+            <img src="../IMG/Logo_Lele.png" alt="Lelé da Cuca" />
+          </a>
+
+          <p data-i18n="footerDescricao">
+            Comida feita com carinho e aquele sabor caseiro que você conhece e
+            ama.
+          </p>
+
+          <div class="footer-redes">
+            <a
+              href="#"
+              class="footer-rede"
+              aria-label="Instagram"
+              title="Instagram"
+            >
+              <i class="bi bi-instagram"></i>
+            </a>
+
+            <a
+              href="#"
+              class="footer-rede"
+              aria-label="Facebook"
+              title="Facebook"
+            >
+              <i class="bi bi-facebook"></i>
+            </a>
+
+            <a
+              href="#"
+              class="footer-rede"
+              aria-label="WhatsApp"
+              title="WhatsApp"
+            >
+              <i class="bi bi-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- NAVEGAÇÃO -->
+        <div class="footer-coluna">
+          <span class="footer-label" data-i18n="footerNavegacao">
+            Navegação
+          </span>
+
+          <nav class="footer-links">
+            <a href="../index.html" data-i18n="inicio"> Início </a>
+
+            <a href="./cardapio.html" data-i18n="cardapio"> Cardápio </a>
+
+            <a href="./pedido.html" data-i18n="pedidos"> Pedidos </a>
+
+            <a href="./sobre.html" data-i18n="sobre"> Sobre </a>
+
+            <a href="./contato.html" data-i18n="contato"> Contato </a>
+          </nav>
+        </div>
+
+        <!-- CONTATO -->
+        <div class="footer-coluna">
+          <span class="footer-label" data-i18n="footerContato">
+            Fale conosco
+          </span>
+
+          <div class="footer-contatos">
+            <!-- TELEFONE -->
+            <a href="tel:+5500000000000">
+              <span class="footer-contato-icone">
+                <i class="bi bi-telephone"></i>
+              </span>
+
+              <div>
+                <small data-i18n="telefone"> Telefone </small>
+
+                <strong>(00) 00000-0000</strong>
+              </div>
+            </a>
+
+            <!-- WHATSAPP -->
+            <a href="#">
+              <span class="footer-contato-icone">
+                <i class="bi bi-whatsapp"></i>
+              </span>
+
+              <div>
+                <small>WhatsApp</small>
+                <strong>(00) 00000-0000</strong>
+              </div>
+            </a>
+
+            <!-- EMAIL -->
+            <a href="mailto:contato@exemplo.com">
+              <span class="footer-contato-icone">
+                <i class="bi bi-envelope"></i>
+              </span>
+
+              <div>
+                <small>E-mail</small>
+                <strong>contato@exemplo.com</strong>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- HORÁRIOS -->
+        <div class="footer-coluna">
+          <span class="footer-label" data-i18n="footerHorarios">
+            Horários
+          </span>
+
+          <div class="footer-horarios">
+            <!-- ALMOÇO -->
+            <div class="footer-horario">
+              <div class="footer-horario-icone almoco">☀️</div>
+
+              <div>
+                <strong data-i18n="footerAlmoco"> Almoço </strong>
+
+                <span>11h30 — 14h</span>
+              </div>
+            </div>
+
+            <!-- NOITE -->
+            <div class="footer-horario">
+              <div class="footer-horario-icone noite">🌙</div>
+
+              <div>
+                <strong data-i18n="footerHamburgueres"> Hambúrgueres </strong>
+
+                <span>19h — 22h</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PARTE INFERIOR -->
+      <div class="footer-inferior">
+        <div class="footer-inferior-container">
+          <p>
+            © 2026
+            <strong>Lelé da Cuca.</strong>
+
+            <span data-i18n="footerDireitos">
+              Todos os direitos reservados.
+            </span>
+          </p>
+
+          <p class="footer-mensagem">
+            <span data-i18n="footerFeito"> Feito com carinho </span>
+
+            <span>🍴</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="../JS/login.js"></script>
+  </body>
+</html>

@@ -1,0 +1,787 @@
+/* 01. Estrutura geral */
+
+.dashboard-pagina {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
+    color: var(--cor-texto);
+}
+
+.dashboard-pagina *,
+.dashboard-pagina *::before,
+.dashboard-pagina *::after {
+    box-sizing: border-box;
+}
+
+.dashboard-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.dashboard-cabecalho h1 {
+    margin: 0 0 6px;
+    color: var(--verde);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.dashboard-cabecalho p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.dashboard-data {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 15px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    background: var(--card-fundo);
+    color: var(--verde);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 02. Boas-vindas */
+
+.dashboard-boas-vindas {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 190px;
+    padding: 30px 34px;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(115deg, #264D0B, #3F681C);
+    color: #FFF8E7;
+    box-shadow: var(--sombra-card);
+}
+
+.dashboard-boas-vindas::before,
+.dashboard-boas-vindas::after {
+    position: absolute;
+    border: 1px solid rgba(255, 248, 231, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+    content: "";
+}
+
+.dashboard-boas-vindas::before {
+    top: -125px;
+    right: -50px;
+    width: 350px;
+    height: 350px;
+}
+
+.dashboard-boas-vindas::after {
+    right: 50px;
+    bottom: -210px;
+    width: 340px;
+    height: 340px;
+}
+
+.dashboard-boas-vindas-conteudo {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+}
+
+.dashboard-boas-vindas-etiqueta {
+    display: block;
+    margin-bottom: 12px;
+    color: #D4E5B9;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.dashboard-boas-vindas h2 {
+    margin: 0 0 10px;
+    color: #FFF8E7;
+    font-size: 28px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+
+.dashboard-pagina .dashboard-boas-vindas p {
+    margin: 0;
+    color: #E5EBD9;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+.dashboard-situacao {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    margin-top: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.09);
+    color: #E5EBD9;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.dashboard-situacao-ponto {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #E6B65A;
+}
+
+.dashboard-situacao.habilitado {
+    color: #D4F2B8;
+}
+
+.dashboard-situacao.habilitado .dashboard-situacao-ponto {
+    background: #A0C66B;
+    box-shadow: 0 0 10px rgba(160, 198, 107, 0.65);
+}
+
+.dashboard-situacao.fechado {
+    color: #FFD0D0;
+}
+
+.dashboard-situacao.fechado .dashboard-situacao-ponto {
+    background: #F08080;
+}
+
+.dashboard-boas-vindas-ilustracao {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 170px;
+    height: 140px;
+    margin-right: 15px;
+    color: rgba(255, 248, 231, 0.72);
+}
+
+[data-theme="dark"] .dashboard-boas-vindas {
+    border-color: var(--borda);
+    background: linear-gradient(115deg, #1C2118, #303F25);
+}
+
+/* 03. Indicadores */
+
+.dashboard-indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dashboard-indicador {
+    --indicador-cor: var(--verde);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--borda);
+    border-top: 3px solid var(--indicador-cor);
+    border-radius: var(--radius);
+    background: var(--card-fundo);
+    box-shadow: var(--sombra-card);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-indicador:hover {
+    transform: translateY(-3px);
+}
+
+.dashboard-indicador.pedidos {
+    --indicador-cor: var(--informacao);
+}
+
+.dashboard-indicador.vendas {
+    --indicador-cor: var(--verde);
+}
+
+.dashboard-indicador.andamento {
+    --indicador-cor: var(--laranja);
+}
+
+.dashboard-indicador.concluidos {
+    --indicador-cor: var(--sucesso);
+}
+
+.dashboard-indicador-topo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dashboard-indicador-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: var(--cor-superficie);
+    color: var(--indicador-cor);
+}
+
+.dashboard-indicador-topo > span {
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.dashboard-indicador-valor {
+    color: var(--indicador-cor);
+    font-size: 27px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-indicador p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* 04. Painéis e links */
+
+.dashboard-painel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--card-fundo);
+    box-shadow: var(--sombra-card);
+}
+
+.dashboard-painel-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 17px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--borda);
+}
+
+.dashboard-painel-cabecalho h2 {
+    margin: 0 0 5px;
+    color: var(--verde);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.dashboard-painel-cabecalho p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.dashboard-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.dashboard-link svg {
+    flex-shrink: 0;
+    transition: transform 0.2s;
+}
+
+.dashboard-link:hover {
+    color: var(--laranja);
+}
+
+.dashboard-link:hover svg {
+    transform: translateX(3px);
+}
+
+.dashboard-link:focus-visible,
+.dashboard-canal:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 3px;
+}
+
+.dashboard-painel-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-top: 17px;
+    margin-top: auto;
+}
+
+.dashboard-operacao-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* 05. Pedidos recentes */
+
+.dashboard-tabela-scroll {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--borda) transparent;
+}
+
+.dashboard-tabela {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: left;
+    font-size: 13px;
+}
+
+.dashboard-tabela th {
+    padding: 13px 14px;
+    background: var(--tabela-cabecalho);
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.dashboard-tabela th:first-child {
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+}
+
+.dashboard-tabela th:last-child {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.dashboard-tabela td {
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--borda);
+    color: var(--cor-texto);
+    vertical-align: middle;
+    line-height: 1.4;
+}
+
+.dashboard-tabela tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.dashboard-tabela tbody tr {
+    transition: background 0.2s;
+}
+
+.dashboard-tabela tbody tr:hover {
+    background: var(--linha-hover);
+}
+
+.dashboard-pedido-id {
+    color: var(--verde);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dashboard-pedido-valor {
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.dashboard-pedido-status {
+    --status-cor: var(--cor-texto-secundario);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    background: var(--cor-superficie);
+    color: var(--status-cor);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dashboard-pedido-status i {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--status-cor);
+}
+
+.dashboard-pedido-status.pendente,
+.dashboard-pedido-status.entrega {
+    --status-cor: var(--informacao);
+}
+
+.dashboard-pedido-status.preparo {
+    --status-cor: var(--aviso);
+}
+
+.dashboard-pedido-status.pronto {
+    --status-cor: var(--laranja);
+}
+
+.dashboard-pedido-status.concluido {
+    --status-cor: var(--sucesso);
+}
+
+.dashboard-pedido-status.cancelado {
+    --status-cor: var(--erro);
+}
+
+/* 06. Horários de entrega */
+
+.dashboard-horarios-resumo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.dashboard-horarios-numero {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    background: var(--cor-superficie);
+}
+
+.dashboard-horarios-numero span {
+    color: var(--cor-texto-secundario);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.dashboard-horarios-numero strong {
+    font-size: 28px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-horarios-numero.disponiveis strong {
+    color: var(--verde);
+}
+
+.dashboard-horarios-numero.ocupadas strong {
+    color: var(--laranja);
+}
+
+.dashboard-horarios-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    max-height: 380px;
+    padding-right: 5px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--borda) transparent;
+}
+
+.dashboard-horario {
+    --horario-cor: var(--verde);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dashboard-horario.lotado {
+    --horario-cor: var(--erro);
+}
+
+.dashboard-horario.inativo {
+    --horario-cor: var(--cor-texto-secundario);
+    opacity: 0.7;
+}
+
+.dashboard-horario-topo,
+.dashboard-horario-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.dashboard-horario-topo strong {
+    color: var(--cor-texto);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dashboard-horario-situacao {
+    color: var(--horario-cor);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.dashboard-horario-progresso {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--borda);
+}
+
+.dashboard-horario-progresso > div {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--horario-cor);
+    transition: width 0.35s ease;
+}
+
+.dashboard-horario-rodape {
+    color: var(--cor-texto-secundario);
+    font-size: 10px;
+}
+
+/* 07. Marmita do Dia */
+
+.dashboard-marmita-conteudo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.dashboard-marmita-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+}
+
+.dashboard-marmita-status.publicado {
+    color: var(--sucesso);
+}
+
+.dashboard-marmita-status.encerrado {
+    color: var(--erro);
+}
+
+.dashboard-marmita-preco {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--cor-superficie);
+}
+
+.dashboard-marmita-preco > span {
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dashboard-marmita-preco > strong {
+    color: var(--verde);
+    font-size: 32px;
+    font-weight: 750;
+}
+
+.dashboard-marmita-preco p,
+.dashboard-marmita-promocao p {
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.dashboard-marmita-promocao {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid var(--laranja);
+    border-radius: var(--radius);
+    background: var(--cor-superficie);
+}
+
+.dashboard-promocao-titulo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--laranja);
+    font-size: 13px;
+}
+
+.dashboard-promocao-valor {
+    color: var(--laranja);
+    font-size: 29px;
+    font-weight: 750;
+}
+
+.dashboard-marmita-sem-promocao {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 17px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius-sm);
+    background: var(--cor-superficie);
+    color: var(--cor-texto-secundario);
+}
+
+.dashboard-marmita-sem-promocao svg {
+    flex-shrink: 0;
+}
+
+.dashboard-marmita-sem-promocao strong {
+    font-size: 12px;
+}
+
+.dashboard-marmita-sem-promocao p {
+    margin: 5px 0 0;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* 08. Canais de venda */
+
+.dashboard-canais-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.dashboard-canal {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid var(--borda);
+    border-radius: var(--radius);
+    background: var(--cor-superficie);
+    color: var(--cor-texto);
+    text-decoration: none;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-canal:hover {
+    transform: translateY(-3px);
+    border-color: var(--canal-cor);
+    box-shadow: var(--sombra-card);
+}
+
+.dashboard-canal-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--canal-cor);
+}
+
+.dashboard-canal-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--borda);
+    border-radius: 11px;
+    background: var(--card-fundo);
+    color: var(--canal-cor);
+}
+
+.dashboard-canal-nome {
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-canal-valor {
+    color: var(--cor-texto);
+    font-size: 29px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+
+.dashboard-canal-descricao {
+    color: var(--cor-texto-secundario);
+    font-size: 11px;
+}
+
+/* 09. Estados vazios e avisos */
+
+.dashboard-vazio {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-height: 190px;
+    padding: 24px;
+    text-align: center;
+}
+
+.dashboard-vazio-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 4px;
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+    background: var(--cor-superficie);
+    color: var(--verde);
+}
+
+.dashboard-vazio strong {
+    color: var(--cor-texto);
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.dashboard-vazio p {
+    max-width: 310px;
+    margin: 0;
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.dashboard-aviso {
+    padding: 14px 16px;
+    border: 1px solid var(--borda);
+    border-left: 3px solid var(--aviso);
+    border-radius: var(--radius-sm);
+    background: var(--cor-superficie);
+    color: var(--cor-texto-secundario);
+    font-size: 12px;
+    line-height: 1.6;
+}
